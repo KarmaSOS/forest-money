@@ -32,16 +32,3 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_w7xx1")
 [node name="slot_container" type="HBoxContainer" parent="PanelContainer" unique_id=460865429]
 unique_name_in_owner = true
 layout_mode = 2
-
-[connection signal="mouse_entered" from="PanelContainer/slot_container/slot" to="PanelContainer/slot_container/slot" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="PanelContainer/slot_container/slot" to="PanelContainer/slot_container/slot" method="_on_mouse_exited"]
-[connection signal="mouse_entered" from="PanelContainer/slot_container/@PanelContainer@59340" to="PanelContainer/slot_container/@PanelContainer@59340" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="PanelContainer/slot_container/@PanelContainer@59340" to="PanelContainer/slot_container/@PanelContainer@59340" method="_on_mouse_exited"]
-[connection signal="mouse_entered" from="PanelContainer/slot_container/@PanelContainer@59341" to="PanelContainer/slot_container/@PanelContainer@59341" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="PanelContainer/slot_container/@PanelContainer@59341" to="PanelContainer/slot_container/@PanelContainer@59341" method="_on_mouse_exited"]
-[connection signal="mouse_entered" from="PanelContainer/slot_container/@PanelContainer@59342" to="PanelContainer/slot_container/@PanelContainer@59342" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="PanelContainer/slot_container/@PanelContainer@59342" to="PanelContainer/slot_container/@PanelContainer@59342" method="_on_mouse_exited"]
-[connection signal="mouse_entered" from="PanelContainer/slot_container/@PanelContainer@59343" to="PanelContainer/slot_container/@PanelContainer@59343" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="PanelContainer/slot_container/@PanelContainer@59343" to="PanelContainer/slot_container/@PanelContainer@59343" method="_on_mouse_exited"]
-[connection signal="mouse_entered" from="PanelContainer/slot_container/@PanelContainer@59344" to="PanelContainer/slot_container/@PanelContainer@59344" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="PanelContainer/slot_container/@PanelContainer@59344" to="PanelContainer/slot_container/@PanelContainer@59344" method="_on_mouse_exited"]

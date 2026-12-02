@@ -5,14 +5,27 @@ signal slot_unhovered(index: int)
 signal slot_selected(index: int)
 
 @onready var icon_rect = %icon
-@onready var container = $"."
-@onready var style = container.get_theme_stylebox("panel").duplicate() as StyleBoxFlat
 var slot_index: int = -1
+var _style: StyleBoxFlat
+
+# Fungsi pembantu untuk memastikan _style tidak pernah Nil
+func _get_style() -> StyleBoxFlat:
+	if _style == null:
+		var base_style = get_theme_stylebox("panel")
+		if base_style is StyleBoxFlat:
+			_style = base_style.duplicate()
+		else:
+			_style = StyleBoxFlat.new()
+		add_theme_stylebox_override("panel", _style)
+	return _style
 
 func set_icon(icon: Texture2D) -> void:
 	if icon == null:
 		return
-	icon_rect.texture = icon
+	# Gunakan get_node_or_null agar aman jika dipanggil sebelum _ready()
+	var rect = get_node_or_null("%icon")
+	if rect:
+		rect.texture = icon
 
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
@@ -25,19 +38,16 @@ func _on_mouse_exited() -> void:
 	slot_unhovered.emit(slot_index)
 
 func apply_select() -> void:
-	style.border_color = Color.GREEN
-	style.set_border_width_all(2)
-	container.add_theme_stylebox_override("panel", style)
-	#print("slot: ", slot_index, " sellect")
+	var s = _get_style()
+	s.border_color = Color.GREEN
+	s.set_border_width_all(2)
 	
 func apply_hover() -> void:
-	style.set_border_width_all(2)
-	style.border_color = Color.BLUE
-	container.add_theme_stylebox_override("panel", style)
-	#print("slot: ", slot_index, " hover")
+	var s = _get_style()
+	s.set_border_width_all(2)
+	s.border_color = Color.BLUE
 
 func apply_unhover() -> void:
-	style.set_border_width_all(1)
-	style.border_color = Color.WHITE
-	container.add_theme_stylebox_override("panel", style)
-	#print("slot: ", slot_index, " unhover")
+	var s = _get_style()
+	s.set_border_width_all(1)
+	s.border_color = Color.WHITE

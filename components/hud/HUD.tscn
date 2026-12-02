@@ -56,6 +56,7 @@ layout_mode = 2
 [node name="VBoxContainer" type="VBoxContainer" parent="container/container/container_top" unique_id=974886623]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_constants/separation = 8
 
 [node name="day_count" type="Label" parent="container/container/container_top/VBoxContainer" unique_id=24905687]
 unique_name_in_owner = true
@@ -66,9 +67,12 @@ text = "day null"
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.0
+theme_override_constants/separation = 4
 
 [node name="progress_damage" parent="container/container/container_top/VBoxContainer/HBoxContainer" unique_id=1023374392 instance=ExtResource("2_pb3dh")]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 24)
+custom_maximum_size = Vector2(200, 24)
 layout_mode = 2
 size_flags_horizontal = 3
 
@@ -80,9 +84,12 @@ text = "test"
 [node name="HBoxContainer2" type="HBoxContainer" parent="container/container/container_top/VBoxContainer" unique_id=123367183]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_constants/separation = 4
 
 [node name="progress_heat" parent="container/container/container_top/VBoxContainer/HBoxContainer2" unique_id=603515830 instance=ExtResource("2_pb3dh")]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 24)
+custom_maximum_size = Vector2(200, 24)
 layout_mode = 2
 size_flags_horizontal = 3
 

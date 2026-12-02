@@ -96,7 +96,7 @@ func execute_skill() -> void:
 	for tree in targets:
 		if tree.has_method("take_damage"):
 			print("send damage")
-			tree.take_damage(damage)
+			tree.take_damage(damage, current_held_item)
 			
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("basic_attack") and current_held_item != null: # Tombol E

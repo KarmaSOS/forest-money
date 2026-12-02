@@ -23,6 +23,24 @@ const RAW_ITEMS: Array[Dictionary] = [
 		"effects": []
 	},
 	{
+		"id": "golden_axe",
+		"item_name": "Kapak Emas",
+		"type": "tool",
+		"price": 2000,
+		"short_desc": "Kapak pemotong kejahatan",
+		"icon_path": "uid://c0llcp0g4wffx",
+		"stackable": true,
+		"max_stack": 1,
+		"default_stock" : 64,
+		"stats": {
+			"max_target": 1,
+			"damage": 10000,
+			"stamina_cost": 5,
+			"time_cost": 10,
+		},
+		"effects": []
+	},
+	{
 		"id": "jerrycan",
 		"item_name": "bensin",
 		"type": "tool",
@@ -52,7 +70,7 @@ const RAW_ITEMS: Array[Dictionary] = [
 		"max_stack": 64,
 		"default_stock" : 64,
 		"stats": {
-			"max_target": 1,
+			"max_target": 4,
 			"damage": 0
 		},
 		"effects": []

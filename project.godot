@@ -23,6 +23,7 @@ config/icon="res://icon.svg"
 
 ItemDatabase="*uid://comautnud2xqh"
 GameManager="*uid://l7jdnwqhfgxs"
+ForestManager="*uid://fqkh8w4b5mn8"
 
 [display]
 
@@ -37,7 +38,8 @@ enabled=PackedStringArray("res://addons/dialogue_manager/plugin.cfg")
 [file_customization]
 
 folder_colors={
-"res://components/": "blue"
+"res://autoloads/": "red",
+"res://components/": "green"
 }
 
 [global_group]

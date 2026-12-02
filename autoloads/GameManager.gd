@@ -5,12 +5,12 @@ const DEFAULT_DATA: Dictionary = {
 	"first_ending_trigger": false,
 	"day": 1,
 	"energy": 100,
-	"money": 100,
-	"forest_damage": 90,
-	"forest_heat": 0,
+	"money": 99999,
 	"inventory": {
 		"log" : 100,
-		"adit_axe": 1
+		"adit_axe": 1,
+		"jerrycan": 1,
+		"korek_api": 10
 	}
 }
 
@@ -19,8 +19,6 @@ signal energy_update(new_value: int)
 signal inventory_update(item_id: String, new_value: int)
 signal stock_update(item_id: String, new_value: int)
 signal held_update(held_item: ItemData)
-signal forest_damage_update(new_value: int)
-signal forest_heat_update(new_value: int)
 signal day_update(new_value: int)
 
 var first_ending_triggered = DEFAULT_DATA["first_ending_trigger"]
@@ -30,19 +28,6 @@ var held_item: ItemData= null:
 	set(value):
 		held_item = value
 		held_update.emit(value)
-
-var forest_damage: int = DEFAULT_DATA["forest_damage"]:
-	set(value):
-		forest_damage = clamp(value, 0.0, 100.0)
-		forest_damage_update.emit(forest_damage)
-		if forest_damage >= 100.0 and not first_ending_triggered:
-			goto_scene("uid://cxmtegrk5ntnj")
-		
-			
-var forest_heat: int = DEFAULT_DATA["forest_heat"]:
-	set(value):
-		forest_heat = value
-		forest_heat_update.emit(value)
 
 var day: int = DEFAULT_DATA["day"]:
 	set(value):
@@ -150,19 +135,21 @@ func get_inventory_items(filter_type: String = "all") -> Array[ItemData]:
 					
 	return daftar_item
 
-func get_save_data() -> Dictionary:
-	return {
-		"day": day,
-		"energy": energy,
-		"money": money,
-		"forest_damage": forest_damage
-	}
 	
 func save_game():
 	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if file:
 		file.store_string(JSON.stringify(get_save_data(), "\t")) # "\t" agar file JSON rapi & mudah dibaca
 		print("Game berhasil disimpan!")
+
+func get_save_data() -> Dictionary:
+	return {
+		"day": day,
+		"energy": energy,
+		"money": money,
+		"inventory": inventory.duplicate(),
+		"forest": ForestManager.get_save_data()
+	}
 
 func load_game():
 	if not FileAccess.file_exists(SAVE_PATH):
@@ -176,7 +163,10 @@ func load_game():
 			day = parsed.get("day", DEFAULT_DATA["day"])
 			energy = parsed.get("energy", DEFAULT_DATA["energy"])
 			money = parsed.get("money", DEFAULT_DATA["money"])
-			forest_damage = parsed.get("forest_damage", DEFAULT_DATA["forest_damage"])
+			inventory = parsed.get("inventory", DEFAULT_DATA["inventory"]).duplicate()
+			
+			if parsed.has("forest"):
+				ForestManager.load_save_data(parsed["forest"])
 			print("Data game berhasil dimuat!")
 		else:
 			print("Format file JSON tidak valid.")
@@ -185,11 +175,22 @@ func reset_game():
 	day = DEFAULT_DATA["day"]
 	energy = DEFAULT_DATA["energy"]
 	money = DEFAULT_DATA["money"]
-	forest_damage = DEFAULT_DATA["forest_damage"]
+	inventory = DEFAULT_DATA["inventory"].duplicate()
+	held_item = null
+	ForestManager.reset_forest()
+	restock_shop()
+	save_game()
+	print("Game telah di-reset ke kondisi awal!")
+
+	day = DEFAULT_DATA["day"]
+	energy = DEFAULT_DATA["energy"]
+	money = DEFAULT_DATA["money"]
 	save_game()
 	print("Game telah di-reset ke kondisi awal!")
 	
 func _ready():
+	ForestManager.forest_destroyed.connect(_on_forest_destroyed)
+	ForestManager.forest_burn.connect(_on_forest_burn)
 	restock_shop()
 	load_game()
 	
@@ -207,4 +208,8 @@ func go_back() -> void:
 	else:
 		print("Tidak ada halaman sebelumnya.")
 
+func _on_forest_destroyed() -> void:
+	goto_scene("uid://cxmtegrk5ntnj")
 	
+func _on_forest_burn() -> void:
+	goto_scene("uid://dvn7fb1s6t8d5")

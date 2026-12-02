@@ -1,11 +1,13 @@
 [gd_scene format=4 uid="uid://dmk1n261ko8mp"]
 
-[ext_resource type="Script" uid="uid://ba04dae8aqyt2" path="res://scripts/SceneForest.gd" id="1_2e40c"]
-[ext_resource type="Texture2D" uid="uid://b323fnwhx2jks" path="res://assets/images/backgrounds/pexels-clickerhappy-1005334.jpg" id="1_5oq42"]
-[ext_resource type="PackedScene" uid="uid://w5id7xwh67gd" path="res://components/characters/Player.tscn" id="3_2e40c"]
-[ext_resource type="PackedScene" uid="uid://b4fr2vji4r8xt" path="res://components/hud/HUD.tscn" id="4_344en"]
-[ext_resource type="PackedScene" uid="uid://bf8eptfsvckm3" path="res://components/kill_zone.tscn" id="5_baw6o"]
-[ext_resource type="Texture2D" uid="uid://dnuewpxcmup6e" path="res://assets/images/items/image_8932c3cf (1).jpg" id="6_2e40c"]
+[ext_resource type="Script" uid="uid://ba04dae8aqyt2" path="res://scenes/Forest/SceneForest.gd" id="1_rhy14"]
+[ext_resource type="Texture2D" uid="uid://b323fnwhx2jks" path="res://assets/images/backgrounds/pexels-clickerhappy-1005334.jpg" id="2_05okt"]
+[ext_resource type="Texture2D" uid="uid://dnuewpxcmup6e" path="res://assets/images/items/image_8932c3cf (1).jpg" id="3_b60tc"]
+[ext_resource type="PackedScene" uid="uid://b4fr2vji4r8xt" path="res://components/hud/HUD.tscn" id="4_ao6we"]
+[ext_resource type="PackedScene" uid="uid://bf8eptfsvckm3" path="res://components/kill_zone.tscn" id="5_8aq3c"]
+[ext_resource type="PackedScene" uid="uid://w5id7xwh67gd" path="res://components/characters/Player.tscn" id="6_b3rk3"]
+[ext_resource type="Script" uid="uid://bwco6bkunh8er" path="res://scenes/Forest/tutorial1.gd" id="7_05okt"]
+[ext_resource type="PackedScene" uid="uid://b3ibniindnkp" path="res://components/tree/ForestTree.tscn" id="8_b60tc"]
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_2e40c"]
 polygon = PackedVector2Array(-22, -22, 22, -22, 22, 22, -22, 22)
@@ -29,7 +31,7 @@ polygon = PackedVector2Array(-22, -22, 22, -22, 22, 22, -22, 22)
 polygon = PackedVector2Array(-22, -22, 22, -22, 22, 22, -22, 22)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_344en"]
-texture = ExtResource("6_2e40c")
+texture = ExtResource("3_b60tc")
 texture_region_size = Vector2i(44, 44)
 1:8/0 = 0
 2:8/0 = 0
@@ -253,8 +255,20 @@ sources/1 = SubResource("TileSetAtlasSource_344en")
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_8vrlf"]
 polygon = PackedVector2Array(0, 484, 8978, 484, 8977, 835, -2, 829)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_05okt"]
+content_margin_left = 0.0
+content_margin_top = 100.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.1, 0.1, 0.1, 0)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
 [node name="SceneForest" type="Node2D" unique_id=1446444034]
-script = ExtResource("1_2e40c")
+script = ExtResource("1_rhy14")
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=1107102830]
 scroll_scale = Vector2(0.1, 0.1)
@@ -263,7 +277,7 @@ repeat_size = Vector2(3000, 0)
 [node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=459317119]
 position = Vector2(-545, -760)
 scale = Vector2(0.6, 0.6)
-texture = ExtResource("1_5oq42")
+texture = ExtResource("2_05okt")
 centered = false
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1380366745]
@@ -272,14 +286,14 @@ tile_set = SubResource("TileSet_1vivr")
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=335407916]
 
-[node name="Control" parent="HUD" unique_id=1962362687 instance=ExtResource("4_344en")]
+[node name="Control" parent="HUD" unique_id=1962362687 instance=ExtResource("4_ao6we")]
 offset_top = 7.0
 offset_bottom = 7.0
 
 [node name="toForest" parent="HUD/Control/container/container/container_bottom" parent_id_path=PackedInt32Array(1962362687, 242305525) index="0" unique_id=865794749]
 visible = false
 
-[node name="killZone" parent="." unique_id=495784788 instance=ExtResource("5_baw6o")]
+[node name="killZone" parent="." unique_id=495784788 instance=ExtResource("5_8aq3c")]
 position = Vector2(511, 842)
 
 [node name="Forest" type="Node2D" parent="." unique_id=572345218]
@@ -291,13 +305,43 @@ position = Vector2(1960, 483)
 
 [node name="spawnEnd" type="Marker2D" parent="Forest" unique_id=1029637493]
 unique_name_in_owner = true
-position = Vector2(8809, 483)
+position = Vector2(8936, 484)
 
-[node name="Player" parent="." unique_id=921200611 instance=ExtResource("3_2e40c")]
+[node name="Player" parent="." unique_id=921200611 instance=ExtResource("6_b3rk3")]
 position = Vector2(1241, 213)
 
 [node name="LightOccluder2D" type="LightOccluder2D" parent="." unique_id=1910228495]
 occluder = SubResource("OccluderPolygon2D_8vrlf")
+
+[node name="Tutorial" type="CanvasLayer" parent="." unique_id=1407728941 node_paths=PackedStringArray("player", "target_tree")]
+script = ExtResource("7_05okt")
+player = NodePath("../Player")
+target_tree = NodePath("../target_tree")
+
+[node name="PanelContainer" type="PanelContainer" parent="Tutorial" unique_id=412896447]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_05okt")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Tutorial/PanelContainer" unique_id=1121445364]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="tutorial_instruction" type="Label" parent="Tutorial/PanelContainer/VBoxContainer" unique_id=1900007339]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+text = "Guide
+"
+horizontal_alignment = 1
+
+[node name="target_tree" parent="." unique_id=1634677490 instance=ExtResource("8_b60tc")]
+unique_name_in_owner = true
+position = Vector2(2101, 488.00003)
 
 [editable path="HUD/Control"]
 [editable path="HUD/Control/container/container/container_bottom/addMoney"]
