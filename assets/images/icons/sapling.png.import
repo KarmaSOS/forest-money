@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bqutpykfarrw1"
-path="res://.godot/imported/the_merchant.png-3a4750793ec481ffb59466c2e96ad5df.ctex"
+uid="uid://clcnb0s7l1xwm"
+path="res://.godot/imported/sapling.png-a28bf2581925c4ad5b0b99533c934790.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/avatar/the_merchant.png"
-dest_files=["res://.godot/imported/the_merchant.png-3a4750793ec481ffb59466c2e96ad5df.ctex"]
+source_file="res://assets/images/icons/sapling.png"
+dest_files=["res://.godot/imported/sapling.png-a28bf2581925c4ad5b0b99533c934790.ctex"]
 
 [params]
 

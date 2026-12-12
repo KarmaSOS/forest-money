@@ -6,13 +6,16 @@ extends RefCounted
 # --- kampanye ---
 const FINAL_DAY: int = 7
 
+# --- NPC misi "bakar hutan" muncul di hari ini ---
+const NPC_DAYS: Array[int] = [2, 4, 6, 7]
+
 # --- tipe pohon yang dihitung di statistik ---
 # (jumlah spawn young/old ada di spawn_config pada ForestManager.gd)
 const TYPE_TUA: String = "dry"                       # pohon tanpa daun, aman
 const KOKOH_TYPES: Array[String] = ["young", "old"]  # pohon berdaun, merusak lingkungan
 
 # --- jumlah Pohon Tua (dry) per hari, jadwal tetap (hari 1..7), tidak tergantung hasil tebangan ---
-const TUA_PER_DAY: Array[int] = [30, 28, 26, 24, 22, 20, 18]
+const TUA_PER_DAY: Array[int] = [30, 28, 27, 25, 23, 20, 18]
 
 # --- kerusakan lingkungan ---
 const KOKOH_DAMAGE: float = 1.0               # per Pohon Kokoh ditebang

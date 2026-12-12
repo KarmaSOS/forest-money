@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ci31hv3vbqeeo"
-path="res://.godot/imported/demigod.png-529631274cdb53e996c8ded9e5f4ea8b.ctex"
+uid="uid://cycfknyvwuio5"
+path="res://.godot/imported/npc_merchant.png-42e0df9416038c727d6b836b0007097e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/avatar/demigod.png"
-dest_files=["res://.godot/imported/demigod.png-529631274cdb53e996c8ded9e5f4ea8b.ctex"]
+source_file="res://assets/images/avatar/npc_merchant.png"
+dest_files=["res://.godot/imported/npc_merchant.png-42e0df9416038c727d6b836b0007097e.ctex"]
 
 [params]
 

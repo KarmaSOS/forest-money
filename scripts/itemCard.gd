@@ -83,6 +83,7 @@ func setup(data: ItemData, buying: bool) -> void:
 			icon_rect.texture = null
 	
 	if stock_label:
+		stock_label.visible = not item_data.unlimited_stock
 		if buying:
 			stock_label.text = str(GameManager.get_stock(item_data.id))
 		else: 

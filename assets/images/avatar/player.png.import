@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dk51gr6ycximo"
-path="res://.godot/imported/villain.png-671e0649c2fb87d9d335bb183eabbdcd.ctex"
+uid="uid://djqw7fotnqkh2"
+path="res://.godot/imported/player.png-c5c1e5417be74a5873baae03d68b2f1c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/avatar/villain.png"
-dest_files=["res://.godot/imported/villain.png-671e0649c2fb87d9d335bb183eabbdcd.ctex"]
+source_file="res://assets/images/avatar/player.png"
+dest_files=["res://.godot/imported/player.png-c5c1e5417be74a5873baae03d68b2f1c.ctex"]
 
 [params]
 

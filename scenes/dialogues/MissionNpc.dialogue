@@ -1,0 +1,26 @@
+# Dialog NPC misi "bakar hutan". Isi teks di tempat yang bertanda (isi ...).
+# - "NPC:" di awal baris = nama yang tampil di kotak dialog (ganti sesuai nama karakter).
+# - "~ judul" = titik mulai dialog. "start" dipakai saat pertama bertemu,
+#   "already_accepted" dipakai kalau misi sudah diterima dan player bertemu NPC lagi.
+# - "do GameManager.accept_mission()" membuka rute bakar hutan (bensin & korek muncul di shop).
+# - Hari saat ini bisa dicek dengan: if GameManager.day >= 4  (lalu baris yang menjorok)
+
+~ start
+
+Mysterious Figure: Hey.
+Mysterious Figure: Aku dengar kau membutuhkan banyak uang, aku mempunyai tawaran yang menarik untukmu.
+Mysterious Figure: Kau hanya perlu membakar dan membuka lahan di hutan, hutang yang perlu kamu bayar itu akan kami lunasin.
+Mysterious Figure: Gimana? Tertarik?
+
+- (isi pilihan: ..Baiklah
+	do GameManager.accept_mission()
+	Mysterious Figure: Bagus. Beli Bensin dan Korek di Toko, kami tunggu kabarmu.
+	=> END
+- (isi pilihan: Tidak dulu.
+	Mysterious Figure: Hmph. Sayang sekali, tapi aku akan datang kembali lagi.
+	=> END
+
+~ already_accepted
+
+Mysterious Figure: Bagaimana? Sudah?
+=> END

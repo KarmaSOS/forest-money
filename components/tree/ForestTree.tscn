@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://du5l36wfebdgu" path="res://assets/images/items/old.png" id="3_ph85r"]
 [ext_resource type="Texture2D" uid="uid://c728m16m6wi68" path="res://assets/images/items/dry.png" id="4_ryry3"]
 [ext_resource type="Shader" uid="uid://cjnavdjgx5bvn" path="res://components/tree/outline_shader.gdshader" id="5_qlvd2"]
-[ext_resource type="Texture2D" uid="uid://cy4f4q27gvtt2" path="res://assets/images/items/api.png" id="6_x5atm"]
+[ext_resource type="Texture2D" uid="uid://cxwcvxuspk847" path="res://assets/images/items/api_anim.png" id="6_x5atm"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_r7al7"]
 shader = ExtResource("5_qlvd2")
@@ -14,6 +14,7 @@ shader_parameter/glow_color = Color(1, 0.95, 0.7, 1)
 shader_parameter/glow_size = 3.0
 shader_parameter/glow_intensity = 1.5
 shader_parameter/hit_tint = Color(1, 1, 1, 1)
+shader_parameter/flash_color = Color(1, 0.15, 0.15, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1vivr"]
 size = Vector2(36, 56)
@@ -74,9 +75,9 @@ spread = 75.0
 initial_velocity_min = 120.0
 initial_velocity_max = 280.0
 gravity = Vector3(0, 600, 0)
+damping_max = 4.934
 scale_min = 0.5
 scale_max = 1.2
-damping_max = 4.934
 color_ramp = SubResource("GradientTexture1D_ph85r")
 color_initial_ramp = SubResource("GradientTexture1D_yfyt0")
 collision_mode = 1
@@ -106,6 +107,50 @@ color_initial_ramp = SubResource("GradientTexture1D_yfyt0")
 collision_mode = 1
 collision_friction = 0.57
 collision_bounce = 0.8
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fire0"]
+atlas = ExtResource("6_x5atm")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fire1"]
+atlas = ExtResource("6_x5atm")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fire2"]
+atlas = ExtResource("6_x5atm")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fire"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fire0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fire1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fire2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fire1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fire0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fire1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fire2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fire1")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.6666665
+}]
 
 [node name="Tree" type="Area2D" unique_id=1634677490]
 scale = Vector2(6, 6)
@@ -162,22 +207,32 @@ process_material = SubResource("ParticleProcessMaterial_3jpvo")
 unique_name_in_owner = true
 visible = false
 
-[node name="Sprite2D" type="Sprite2D" parent="Fire" unique_id=1597748567]
+[node name="Sprite2D" type="AnimatedSprite2D" parent="Fire" unique_id=1597748567]
 position = Vector2(-14.666667, -53.333336)
-scale = Vector2(0.10937497, 0.16666658)
-texture = ExtResource("6_x5atm")
+scale = Vector2(0.15, 0.15)
+sprite_frames = SubResource("SpriteFrames_fire")
+autoplay = "default"
 
-[node name="Sprite2D2" type="Sprite2D" parent="Fire" unique_id=1140421421]
+[node name="Sprite2D2" type="AnimatedSprite2D" parent="Fire" unique_id=1140421421]
 position = Vector2(19.999996, -41.333344)
-scale = Vector2(0.10937497, 0.16666658)
-texture = ExtResource("6_x5atm")
+scale = Vector2(0.15, 0.15)
+sprite_frames = SubResource("SpriteFrames_fire")
+autoplay = "default"
+frame = 2
+speed_scale = 1.15
 
-[node name="Sprite2D3" type="Sprite2D" parent="Fire" unique_id=1761406037]
+[node name="Sprite2D3" type="AnimatedSprite2D" parent="Fire" unique_id=1761406037]
 position = Vector2(6.666666, -60)
-scale = Vector2(0.10937497, 0.16666658)
-texture = ExtResource("6_x5atm")
+scale = Vector2(0.15, 0.15)
+sprite_frames = SubResource("SpriteFrames_fire")
+autoplay = "default"
+frame = 4
+speed_scale = 0.9
 
-[node name="Sprite2D4" type="Sprite2D" parent="Fire" unique_id=787519527]
+[node name="Sprite2D4" type="AnimatedSprite2D" parent="Fire" unique_id=787519527]
 position = Vector2(-2.666667, -45.333336)
-scale = Vector2(0.10937497, 0.16666658)
-texture = ExtResource("6_x5atm")
+scale = Vector2(0.15, 0.15)
+sprite_frames = SubResource("SpriteFrames_fire")
+autoplay = "default"
+frame = 6
+speed_scale = 1.05

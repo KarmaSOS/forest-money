@@ -12,10 +12,17 @@ var trees_in_range: Array[Node2D] = []
 var current_targeted_trees: Array[Node2D] = []
 var current_item_node = null
 var current_held_item = ""
+# true saat dialog NPC berlangsung: player tidak bisa jalan/lompat/menyerang
+var input_locked: bool = false
 
 func _ready():
 	GameManager.held_update.connect(_on_held_update)
 	update_target_highlights()
+
+func set_input_locked(locked: bool) -> void:
+	input_locked = locked
+	if locked:
+		velocity.x = 0.0
 
 func _physics_process(delta: float) -> void:
 	update_target_highlights()
@@ -24,12 +31,12 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity()*GRAVITY_MULTIPLIER * delta 
 
 	# Handle jump.
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+	if Input.is_action_just_pressed("ui_accept") and is_on_floor() and not input_locked:
 		velocity.y = JUMP_VELOCITY
 
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
-	var direction := Input.get_axis("move_left", "move_right")
+	var direction: float = 0.0 if input_locked else Input.get_axis("move_left", "move_right")
 #	face_direction
 	if direction > 0:
 		$Sprite2D.flip_h = false
@@ -105,6 +112,8 @@ func execute_skill() -> void:
 			tree.take_damage(damage, current_held_item)
 			
 func _unhandled_input(event: InputEvent) -> void:
+	if input_locked:
+		return
 	if event.is_action_pressed("basic_attack") and current_held_item != null: # Tombol E
 		execute_skill()
 

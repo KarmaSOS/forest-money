@@ -11,6 +11,13 @@ class_name GameDialogueBalloon extends CanvasLayer
 ## If running as a [Node] in a scene then auto start the dialogue.
 @export var auto_start: bool = false
 
+## true = balloon menutup dirinya sendiri saat dialog selesai (dipakai dialog NPC di dalam game).
+## false = pindah ke SceneForest (perilaku untuk SceneIntro).
+@export var close_on_finish: bool = false
+
+## Poster opsional (hanya ada di SceneIntro). Dipanggil dari file dialog: [do show_poster()]
+@onready var poster: Control = get_node_or_null("%Poster")
+
 ## If all other input is blocked as long as dialogue is shown.
 @export var will_block_other_input: bool = true
 
@@ -45,7 +52,10 @@ var dialogue_line: DialogueLine:
 			apply_dialogue_line()
 		else:
 			# The dialogue has finished so close the balloon
-			get_tree().change_scene_to_file("res://scenes/Forest/SceneForest.tscn")
+			if close_on_finish:
+				queue_free()
+			else:
+				get_tree().change_scene_to_file("res://scenes/Forest/SceneForest.tscn")
 			
 ## A cooldown timer for delaying the balloon hide when encountering a mutation.
 var mutation_cooldown: Timer = Timer.new()
@@ -101,6 +111,22 @@ func _notification(what: int) -> void:
 		await dialogue_line.refresh()
 		if visible_ratio < 1:
 			dialogue_label.skip_typing()
+
+
+func show_poster() -> void:
+	if poster == null:
+		return
+	poster.modulate.a = 0.0
+	poster.show()
+	create_tween().tween_property(poster, "modulate:a", 1.0, 0.3)
+
+
+func hide_poster() -> void:
+	if poster == null:
+		return
+	var tween := create_tween()
+	tween.tween_property(poster, "modulate:a", 0.0, 0.2)
+	tween.tween_callback(poster.hide)
 
 
 ## Start some dialogue
@@ -183,14 +209,13 @@ func _on_mutated(mutation: Dictionary) -> void:
 
 
 func _on_balloon_gui_input(event: InputEvent) -> void:
-	# See if we need to skip typing of the dialogue
+	# Selama teks masih diketik dialog terkunci: tidak bisa di-skip maupun dilanjutkan.
+	# Setelah semua teks tampil, panah kanan muncul dan player bisa klik untuk lanjut.
 	if dialogue_label.is_typing:
-		var mouse_was_clicked: bool = event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed()
-		var skip_button_was_pressed: bool = event.is_action_pressed(skip_action)
-		if mouse_was_clicked or skip_button_was_pressed:
+		var is_click: bool = event is InputEventMouseButton and event.is_pressed()
+		if is_click or event.is_action_pressed(next_action) or event.is_action_pressed(skip_action):
 			get_viewport().set_input_as_handled()
-			dialogue_label.skip_typing()
-			return
+		return
 
 	if not is_waiting_for_input: return
 	if dialogue_line.responses.size() > 0: return

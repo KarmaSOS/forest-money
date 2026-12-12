@@ -2,8 +2,11 @@
 
 [ext_resource type="Script" uid="uid://csen0ivqc5xqo" path="res://components/hud/HUD.gd" id="1_g02rk"]
 [ext_resource type="PackedScene" uid="uid://crcna6ea1mxe6" path="res://components/infoResources.tscn" id="2_2ossi"]
-[ext_resource type="Texture2D" uid="uid://c1ehjt6ii4oi1" path="res://assets/images/icons/logs.png" id="4_swc3y"]
-[ext_resource type="Texture2D" uid="uid://s1aqcm0ci0t7" path="res://assets/images/icons/coins.png" id="5_f4gyg"]
+[ext_resource type="Texture2D" path="res://assets/images/icons/log.png" id="4_swc3y"]
+[ext_resource type="Texture2D" uid="uid://cwtvaymmq4e4" path="res://assets/images/icons/Coin assets.png" id="5_f4gyg"]
+[ext_resource type="Texture2D" path="res://assets/images/icons/shop_icon.png" id="9_shopicon"]
+[ext_resource type="Texture2D" path="res://assets/images/icons/sleep_sheet.png" id="10_sleepsheet"]
+[ext_resource type="Script" path="res://scripts/HoverAnimButton.gd" id="11_hoveranim"]
 [ext_resource type="StyleBox" uid="uid://2ontj730nq21" path="res://assets/theme/Normal.tres" id="6_swc3y"]
 [ext_resource type="PackedScene" uid="uid://dg8aiu1cghn8l" path="res://components/buttons/buttonAction.tscn" id="7_415d5"]
 [ext_resource type="PackedScene" uid="uid://ccpykfbkyrl5t" path="res://components/hotbar/hotbar.tscn" id="8_i6s0m"]
@@ -20,6 +23,10 @@ border_width_right = 1
 border_width_bottom = 1
 corner_radius_top_right = 4
 corner_detail = 1
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sleep0"]
+atlas = ExtResource("10_sleepsheet")
+region = Rect2(0, 0, 62, 64)
 
 [node name="UI" type="Control" unique_id=1962362687]
 layout_mode = 3
@@ -87,56 +94,53 @@ icon_texture = ExtResource("5_f4gyg")
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="hotbar" type="HBoxContainer" parent="container/container" unique_id=629656532]
-custom_minimum_size = Vector2(0, 48)
-layout_mode = 2
-mouse_filter = 2
-
-[node name="Hotbar" parent="container/container/hotbar" unique_id=359135481 instance=ExtResource("8_i6s0m")]
-layout_mode = 2
-
-[node name="space2" type="Control" parent="container/container/hotbar" unique_id=943283320]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-mouse_filter = 2
-
 [node name="container_bottom" type="HBoxContainer" parent="container/container" unique_id=242305525]
 layout_mode = 2
+theme_override_constants/separation = 10
 
-[node name="toForest" type="Button" parent="container/container/container_bottom" unique_id=865794749]
-custom_minimum_size = Vector2(100, 0)
-custom_maximum_size = Vector2(-1, 32)
+[node name="Hotbar" parent="container/container/container_bottom" unique_id=359135481 instance=ExtResource("8_i6s0m")]
+custom_minimum_size = Vector2(290, 56)
 layout_mode = 2
-theme_override_styles/normal = ExtResource("6_swc3y")
-text = "getBack()"
-
-[node name="toShop" type="Button" parent="container/container/container_bottom" unique_id=916698627]
-custom_minimum_size = Vector2(100, 0)
-custom_maximum_size = Vector2(-1, 32)
-layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_f4gyg")
-text = "shop()
-"
-
-[node name="toSleep" type="Button" parent="container/container/container_bottom" unique_id=1739775548]
-custom_minimum_size = Vector2(100, 0)
-custom_maximum_size = Vector2(-1, 32)
-layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_f4gyg")
-text = "sleep()"
-
-[node name="addMoney" parent="container/container/container_bottom" unique_id=1277187122 instance=ExtResource("7_415d5")]
-layout_mode = 2
-text = "addMoney()
-"
+size_flags_vertical = 4
 
 [node name="-" type="Control" parent="container/container/container_bottom" unique_id=483354251]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="skill" parent="container/container/container_bottom" unique_id=2029529778 instance=ExtResource("7_415d5")]
+[node name="toForest" type="Button" parent="container/container/container_bottom" unique_id=865794749]
+custom_minimum_size = Vector2(100, 0)
+custom_maximum_size = Vector2(-1, 32)
 layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/normal = ExtResource("6_swc3y")
+text = "getBack()"
+
+[node name="addMoney" parent="container/container/container_bottom" unique_id=1277187122 instance=ExtResource("7_415d5")]
+layout_mode = 2
+size_flags_vertical = 4
+text = "addMoney()
+"
+
+[node name="toShop" type="Button" parent="container/container/container_bottom" unique_id=916698627]
+custom_minimum_size = Vector2(72, 72)
+custom_maximum_size = Vector2(-1, 72)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_f4gyg")
+tooltip_text = "shop"
+icon = ExtResource("9_shopicon")
+icon_alignment = 1
+
+[node name="toSleep" type="Button" parent="container/container/container_bottom" unique_id=1739775548]
+custom_minimum_size = Vector2(72, 72)
+custom_maximum_size = Vector2(-1, 72)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_f4gyg")
+tooltip_text = "sleep"
+icon = SubResource("AtlasTexture_sleep0")
+icon_alignment = 1
+script = ExtResource("11_hoveranim")
+sheet = ExtResource("10_sleepsheet")
+frame_size = Vector2i(62, 64)
 
 [connection signal="pressed" from="container/container/container_bottom/toForest" to="." method="_on_to_forest_pressed"]
 [connection signal="pressed" from="container/container/container_bottom/toShop" to="." method="_on_to_shop_pressed"]

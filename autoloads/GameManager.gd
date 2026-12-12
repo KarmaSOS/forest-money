@@ -72,7 +72,7 @@ func buy_item(item_id: String, request: int = 1) -> bool:
 		return false
 		
 	var current_stock = get_stock(item_id)
-	if request <= 0 or request > current_stock:
+	if request <= 0 or (not item.unlimited_stock and request > current_stock):
 		print("request: ", request)
 		print("requestnya tidak masuk akal")
 		return false
@@ -83,8 +83,9 @@ func buy_item(item_id: String, request: int = 1) -> bool:
 		money -= total_harga
 		
 		add_item(item_id, request)
-		shop_stock[item_id] = current_stock - request
-		stock_update.emit(item_id, shop_stock[item_id])
+		if not item.unlimited_stock:
+			shop_stock[item_id] = current_stock - request
+			stock_update.emit(item_id, shop_stock[item_id])
 		print("pembelian berhasil")
 		return true
 	else:

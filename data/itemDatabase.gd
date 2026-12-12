@@ -10,10 +10,10 @@ const RAW_ITEMS: Array[Dictionary] = [
 		"type": "material",
 		"price": 2,
 		"short_desc": "ditanam untuk memulihkan hutan",
-		"icon_path": "res://assets/images/items/young.png",
+		"icon_path": "res://assets/images/icons/sapling.png",
 		"stackable": true,
 		"max_stack": 9999,
-		"default_stock": 9999,
+		"unlimited_stock": true,
 		"stats": {
 			"max_target": 0,
 			"damage": 0
@@ -102,7 +102,7 @@ const RAW_ITEMS: Array[Dictionary] = [
 		"type": "material",
 		"price": 10,
 		"short_desc": "pohon yang telah mati",
-		"icon_path": "res://assets/images/icons/logs.png",
+		"icon_path": "res://assets/images/icons/log.png",
 		"stackable": true,
 		"max_stack": 800,
 		"default_stock" : 64,

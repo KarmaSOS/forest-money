@@ -309,7 +309,7 @@ unique_name_in_owner = true
 position = Vector2(8936, 484)
 
 [node name="Player" parent="." unique_id=921200611 instance=ExtResource("6_b3rk3")]
-position = Vector2(1241, 213)
+position = Vector2(1241, 438)
 
 [node name="LightOccluder2D" type="LightOccluder2D" parent="." unique_id=1910228495]
 occluder = SubResource("OccluderPolygon2D_8vrlf")

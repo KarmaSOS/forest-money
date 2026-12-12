@@ -2,6 +2,8 @@ extends Node2D
 const GameBalance = preload("res://data/gameBalance.gd")
 
 const TREE: PackedScene = preload("uid://b3ibniindnkp")
+const NPC_SCENE: PackedScene = preload("res://components/characters/MissionNpc.tscn")
+const NPC_X: float = 1600.0
 const SAPLING_TEXTURE: Texture2D = preload("res://assets/images/items/young.png")
 
 @onready var spawn_start: float = %spawnStart.position.x
@@ -17,6 +19,7 @@ func _ready() -> void:
 	
 	spawn_trees()
 	_setup_map_bounds()
+	_spawn_npc()
 	ForestManager.tree_planted.connect(_on_tree_planted)
 
 func spawn_trees() -> void:
@@ -65,3 +68,11 @@ func _add_wall(center_x: float) -> void:
 	shape.shape = rectangle
 	wall.add_child(shape)
 	add_child(wall)
+
+# NPC misi hanya muncul di hari tertentu (GameBalance.NPC_DAYS)
+func _spawn_npc() -> void:
+	if not GameManager.day in GameBalance.NPC_DAYS:
+		return
+	var npc: Node2D = NPC_SCENE.instantiate()
+	npc.position = Vector2(NPC_X, ground)
+	add_child(npc)

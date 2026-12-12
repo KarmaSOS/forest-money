@@ -11,8 +11,7 @@ var quantity: int = 1
 
 @export var types: Array[String]= ["all", "tool", "material"]
 
-@export var success_message: PanelContainer
-@export var fail_message: PanelContainer
+var _toast: Control = null
 
 @onready var btn_buy: Button = %buy
 @onready var label_total_price: Label = %total_price
@@ -112,25 +111,64 @@ func _on_buy_pressed() -> void:
 		print("no item selected")
 		return
 		
+	var bought_name: String = selected_item.item_name
+	var bought_quantity: int = quantity
 	if GameManager.buy_item(selected_item.id, quantity):
-		print("Berhasil membeli: ", selected_item.item_name)
-		success_message.show()
+		print("Berhasil membeli: ", bought_name)
+		_show_toast("Berhasil membeli %s x%d" % [bought_name, bought_quantity], true)
 		reset_shop()
 		
 	else:
-		fail_message.show()
+		_show_toast("Gagal membeli: gold tidak cukup atau stok habis", false)
 	
 	count_total_price()
 		
 	
 
 
-func _on_success_pressed() -> void:
-	success_message.hide()
-
-
-func _on_fail_pressed() -> void:
-	fail_message.hide()
+# Pemberitahuan kecil di atas layar, hilang sendiri (pengganti kotak "Berhasil" yang besar)
+func _show_toast(text: String, success: bool) -> void:
+	if is_instance_valid(_toast):
+		_toast.queue_free()
+	
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.10, 0.32, 0.17, 0.96) if success else Color(0.42, 0.12, 0.12, 0.96)
+	style.border_color = Color(0.45, 0.85, 0.55) if success else Color(0.9, 0.45, 0.45)
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(6)
+	style.content_margin_left = 18.0
+	style.content_margin_right = 18.0
+	style.content_margin_top = 8.0
+	style.content_margin_bottom = 8.0
+	
+	var label := Label.new()
+	label.text = text
+	label.add_theme_font_size_override("font_size", 18)
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", style)
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	panel.add_child(label)
+	
+	# layar penuh -> baris di atas -> panel di tengah (tidak terpotong di sisi kiri)
+	var root := Control.new()
+	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(root)
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(row)
+	row.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	row.offset_top = 40.0
+	row.add_child(panel)
+	_toast = root
+	
+	root.modulate.a = 0.0
+	var tween := create_tween()
+	tween.tween_property(root, "modulate:a", 1.0, 0.15)
+	tween.tween_interval(1.4)
+	tween.tween_property(root, "modulate:a", 0.0, 0.35)
+	tween.tween_callback(root.queue_free)
 
 
 func count_total_price() -> void:

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://0de0yqslph8m"
+path="res://.godot/imported/MissionNpc.dialogue-ec3db8d5924ee7a1d538bd7b12dea369.tres"
+
+[deps]
+
+source_file="res://scenes/dialogues/MissionNpc.dialogue"
+dest_files=["res://.godot/imported/MissionNpc.dialogue-ec3db8d5924ee7a1d538bd7b12dea369.tres"]
+
+[params]
+
+defaults=true

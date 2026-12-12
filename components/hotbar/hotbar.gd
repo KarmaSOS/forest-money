@@ -20,6 +20,24 @@ func _ready() -> void:
 	GameManager.inventory_update.connect(_rebuild_slots.unbind(2))
 	_rebuild_slots()
 
+# Tekan angka 1, 2, 3, ... di keyboard untuk memilih slot yang sesuai
+# (tekan angka yang sama lagi untuk membatalkan pilihan, sama seperti klik).
+func _unhandled_input(event: InputEvent) -> void:
+	if Engine.is_editor_hint():
+		return
+	if not (event is InputEventKey and event.pressed and not event.echo):
+		return
+	
+	var number: int = 0
+	if event.physical_keycode >= KEY_1 and event.physical_keycode <= KEY_9:
+		number = event.physical_keycode - KEY_1 + 1
+	elif event.physical_keycode >= KEY_KP_1 and event.physical_keycode <= KEY_KP_9:
+		number = event.physical_keycode - KEY_KP_1 + 1
+	
+	if number >= 1 and number <= slots.size():
+		_on_slot_selected(number - 1)
+		get_viewport().set_input_as_handled()
+
 func _rebuild_slots() -> void:
 	if container == null:
 		return

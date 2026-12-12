@@ -57,15 +57,16 @@ func generate_daily_forest() -> void:
 					break
 			
 			used_ratios.append(ratio)
-			var sx = randf_range(6.0, 6.5)
-			if randf() > 0.7: sx *= -1
+			# skala bulat (6 atau 7) supaya piksel gambar tidak tampak buram/tidak rata
+			var tree_scale: float = float(randi_range(6, 7))
+			var sx: float = -tree_scale if randf() > 0.7 else tree_scale
 			
 			active_trees.append({
 				"id": str(Time.get_ticks_usec()) + "_" + str(used_ratios.size()),
 				"type": type,
 				"ratio": ratio,
 				"scale_x": sx,
-				"scale_y": randfn(6.8, 0.5)
+				"scale_y": tree_scale
 			})
 			register_tree(type)
 
