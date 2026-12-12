@@ -5,7 +5,24 @@ var _items_list: Array[ItemData] = []
 
 const RAW_ITEMS: Array[Dictionary] = [
 	{
+		"id": "sapling",
+		"item_name": "Benih Pohon",
+		"type": "material",
+		"price": 2,
+		"short_desc": "ditanam untuk memulihkan hutan",
+		"icon_path": "res://assets/images/items/young.png",
+		"stackable": true,
+		"max_stack": 9999,
+		"default_stock": 9999,
+		"stats": {
+			"max_target": 0,
+			"damage": 0
+		},
+		"effects": []
+	},
+	{
 		"id": "adit_axe",
+		"in_shop": false,
 		"item_name": "Kapak adid",
 		"type": "tool",
 		"price": 100,
@@ -24,6 +41,7 @@ const RAW_ITEMS: Array[Dictionary] = [
 	},
 	{
 		"id": "golden_axe",
+		"in_shop": false,
 		"item_name": "Kapak Emas",
 		"type": "tool",
 		"price": 2000,
@@ -45,6 +63,7 @@ const RAW_ITEMS: Array[Dictionary] = [
 		"item_name": "bensin",
 		"type": "tool",
 		"price": 40,
+		"requires_flag": "mission_accepted",
 		"short_desc": "bahan fosil terbaik abad ini",
 		"icon_path": "res://assets/images/items/Jerrycan assets.png",
 		"stackable": true,
@@ -64,6 +83,7 @@ const RAW_ITEMS: Array[Dictionary] = [
 		"item_name": "korek api",
 		"type": "tool",
 		"price": 1,
+		"requires_flag": "mission_accepted",
 		"short_desc": "untuk menyulut api",
 		"icon_path": "res://assets/images/items/Korek_Kayu.png",
 		"stackable": true,
@@ -77,6 +97,7 @@ const RAW_ITEMS: Array[Dictionary] = [
 	},
 	{
 		"id": "log",
+		"in_shop": false,
 		"item_name": "log",
 		"type": "material",
 		"price": 10,
@@ -131,3 +152,12 @@ func get_items_by_type(item_type: String) -> Array[ItemData]:
 		if item.type == item_type:
 			filtered.append(item)
 	return filtered
+
+
+## Item yang dijual di shop (item dengan in_shop = false dilewati)
+func get_shop_items(item_type: String = "all") -> Array[ItemData]:
+	var result: Array[ItemData] = []
+	for item in get_items_by_type(item_type):
+		if item.in_shop:
+			result.append(item)
+	return result

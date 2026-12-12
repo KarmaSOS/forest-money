@@ -41,11 +41,11 @@ func _setup_tree_stats() -> void:
 		"young":
 			if tex_young: sprite.texture = tex_young
 			max_hp = 30
-			drop_amount = 2
+			drop_amount = 1
 		"old":
 			if tex_old: sprite.texture = tex_old
 			max_hp = 100
-			drop_amount = 3
+			drop_amount = 1
 		"dry":
 			if tex_dry: sprite.texture = tex_dry
 			max_hp = 20
@@ -72,6 +72,7 @@ func take_damage(amount: int, weapon: String) -> void:
 		_burning()
 		if sprite.material is ShaderMaterial:
 			hit_tween = create_tween()
+			sprite.material.set_shader_parameter("flash_color", Color(1.0, 0.15, 0.15))
 			sprite.material.set_shader_parameter("hit_tint", Color(1.0, 0.627, 0.48, 1.0))
 			hit_tween.tween_method(
 				func(c: Color): sprite.material.set_shader_parameter("hit_tint", c),
@@ -87,7 +88,9 @@ func take_damage(amount: int, weapon: String) -> void:
 
 func _play_hit_effect() -> void:
 	_shake_sprite()
-	if hit_particles: hit_particles.emitting = true
+	if hit_particles:
+		hit_particles.restart()
+		hit_particles.emitting = true
 	if hit_particles2:
 		hit_particles2.restart()
 		hit_particles2.emitting = true
@@ -96,6 +99,8 @@ func _play_hit_effect() -> void:
 		
 	if sprite.material is ShaderMaterial:
 		hit_tween = create_tween()
+		# kilatan coklat kayu (bukan merah darah)
+		sprite.material.set_shader_parameter("flash_color", Color(0.8, 0.6, 0.35))
 		sprite.material.set_shader_parameter("hit_tint", Color(1.0, 0.3, 0.3))
 		hit_tween.tween_method(
 			func(c: Color): sprite.material.set_shader_parameter("hit_tint", c),
@@ -104,7 +109,14 @@ func _play_hit_effect() -> void:
 			0.15
 		)
 
+func set_tree_type(type: String) -> void:
+	tree_type = type
+	_setup_tree_stats()
+	current_hp = max_hp
+
+
 func _fell_tree() -> void:
+	if is_felled: return
 	is_felled = true
 	
 	if drop_amount > 0:
@@ -152,6 +164,4 @@ func _burning() -> void:
 	fire.hide()
 	_fell_tree()
 	hit_particles2.emitting = true
-	ForestManager.forest_heat += 100
-	
-	
+	ForestManager.burn_forest()

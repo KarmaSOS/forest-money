@@ -70,6 +70,12 @@ func setup(data: ItemData, buying: bool) -> void:
 	if price_label:
 		price_label.text = "C " + "%d" % item_data.price
 
+	# item terkunci: redupkan kartu + beri keterangan
+	var locked: bool = not GameManager.is_item_unlocked(item_data.id)
+	modulate = Color(0.5, 0.5, 0.5) if locked else Color.WHITE
+	if locked and desc_label:
+		desc_label.text = item_data.short_desc + "\n[color=red]Terkunci: terima misi dulu[/color]"
+
 	if icon_rect:
 		if not item_data.icon_path.is_empty() and ResourceLoader.exists(item_data.icon_path):
 			icon_rect.texture = load(item_data.icon_path)

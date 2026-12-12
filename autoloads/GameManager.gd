@@ -1,16 +1,14 @@
 extends Node
+const GameBalance = preload("res://data/gameBalance.gd")
 
 const SAVE_PATH: String = "user://savegame.json"
 const DEFAULT_DATA: Dictionary = {
 	"first_ending_trigger": false,
 	"day": 1,
 	"energy": 100,
-	"money": 99999,
+	"money": 0,
 	"inventory": {
-		"log" : 100,
-		"adit_axe": 1,
-		"jerrycan": 1,
-		"korek_api": 10
+		"adit_axe": 1
 	}
 }
 
@@ -20,6 +18,10 @@ signal inventory_update(item_id: String, new_value: int)
 signal stock_update(item_id: String, new_value: int)
 signal held_update(held_item: ItemData)
 signal day_update(new_value: int)
+signal flag_update(flag: String, value: bool)
+
+# item yang otomatis terjual di akhir hari
+const AUTO_SELL_ITEMS: Array[String] = ["log"]
 
 var first_ending_triggered = DEFAULT_DATA["first_ending_trigger"]
 var previous_scene_path: String = ""
@@ -43,6 +45,8 @@ var money: int = DEFAULT_DATA["money"]:
 		money = value
 		money_update.emit(money)
 var inventory: Dictionary = DEFAULT_DATA["inventory"].duplicate()
+# progres cerita, mis. "mission_accepted"
+var flags: Dictionary = {}
 var shop_stock: Dictionary = {}
 
 func restock_shop() -> void:
@@ -61,6 +65,10 @@ func buy_item(item_id: String, request: int = 1) -> bool:
 	var item = ItemDatabase.get_item(item_id)
 	if item == null:
 		print("item tidak ditemukan")
+		return false
+	
+	if not is_item_unlocked(item_id):
+		print("item masih terkunci")
 		return false
 		
 	var current_stock = get_stock(item_id)
@@ -83,6 +91,43 @@ func buy_item(item_id: String, request: int = 1) -> bool:
 		print("money tidak cukup!")
 		return false
 		
+func set_flag(flag: String, value: bool = true) -> void:
+	flags[flag] = value
+	flag_update.emit(flag, value)
+
+func has_flag(flag: String) -> bool:
+	return bool(flags.get(flag, false))
+
+# dipanggil saat player menerima misi dari NPC
+func accept_mission() -> void:
+	set_flag("mission_accepted")
+
+func is_item_unlocked(item_id: String) -> bool:
+	var item := ItemDatabase.get_item(item_id)
+	if item == null:
+		return false
+	return item.requires_flag.is_empty() or has_flag(item.requires_flag)
+
+func is_final_day() -> bool:
+	return day >= GameBalance.FINAL_DAY
+
+# jual semua item di AUTO_SELL_ITEMS, dipanggil saat akhir hari
+func auto_sell_items() -> Dictionary:
+	var sold_count: int = 0
+	var earned: int = 0
+	for item_id in AUTO_SELL_ITEMS:
+		var qty: int = get_item_count(item_id)
+		if qty <= 0:
+			continue
+		var item := ItemDatabase.get_item(item_id)
+		if item == null:
+			continue
+		var income: int = item.price * qty
+		if sell_item(item_id, qty):
+			sold_count += qty
+			earned += income
+	return {"count": sold_count, "earned": earned}
+
 func sell_item(item_id : String, request: int = 1) -> bool:
 	var current_stock : int = get_item_count(item_id)
 	if request <= 0:
@@ -148,6 +193,8 @@ func get_save_data() -> Dictionary:
 		"energy": energy,
 		"money": money,
 		"inventory": inventory.duplicate(),
+		"flags": flags.duplicate(),
+		"day_cycle": DayCycle.get_save_data(),
 		"forest": ForestManager.get_save_data()
 	}
 
@@ -164,9 +211,12 @@ func load_game():
 			energy = parsed.get("energy", DEFAULT_DATA["energy"])
 			money = parsed.get("money", DEFAULT_DATA["money"])
 			inventory = parsed.get("inventory", DEFAULT_DATA["inventory"]).duplicate()
+			flags = parsed.get("flags", {}).duplicate()
 			
 			if parsed.has("forest"):
 				ForestManager.load_save_data(parsed["forest"])
+			if parsed.has("day_cycle"):
+				DayCycle.load_save_data(parsed["day_cycle"])
 			print("Data game berhasil dimuat!")
 		else:
 			print("Format file JSON tidak valid.")
@@ -176,8 +226,10 @@ func reset_game():
 	energy = DEFAULT_DATA["energy"]
 	money = DEFAULT_DATA["money"]
 	inventory = DEFAULT_DATA["inventory"].duplicate()
+	flags.clear()
 	held_item = null
 	ForestManager.reset_forest()
+	DayCycle.reset()
 	restock_shop()
 	save_game()
 	print("Game telah di-reset ke kondisi awal!")
@@ -189,8 +241,6 @@ func reset_game():
 	print("Game telah di-reset ke kondisi awal!")
 	
 func _ready():
-	ForestManager.forest_destroyed.connect(_on_forest_destroyed)
-	ForestManager.forest_burn.connect(_on_forest_burn)
 	restock_shop()
 	load_game()
 	
@@ -207,9 +257,3 @@ func go_back() -> void:
 		get_tree().change_scene_to_file(previous_scene_path)
 	else:
 		print("Tidak ada halaman sebelumnya.")
-
-func _on_forest_destroyed() -> void:
-	goto_scene("uid://cxmtegrk5ntnj")
-	
-func _on_forest_burn() -> void:
-	goto_scene("uid://dvn7fb1s6t8d5")

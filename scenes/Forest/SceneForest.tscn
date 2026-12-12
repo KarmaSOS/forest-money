@@ -4,10 +4,11 @@
 [ext_resource type="Texture2D" uid="uid://b323fnwhx2jks" path="res://assets/images/backgrounds/pexels-clickerhappy-1005334.jpg" id="2_05okt"]
 [ext_resource type="Texture2D" uid="uid://dnuewpxcmup6e" path="res://assets/images/items/image_8932c3cf (1).jpg" id="3_b60tc"]
 [ext_resource type="PackedScene" uid="uid://b4fr2vji4r8xt" path="res://components/hud/HUD.tscn" id="4_ao6we"]
-[ext_resource type="PackedScene" uid="uid://bf8eptfsvckm3" path="res://components/kill_zone.tscn" id="5_8aq3c"]
+[ext_resource type="PackedScene" uid="uid://bnliqmofyqxtk" path="res://components/kill_zone.tscn" id="5_8aq3c"]
 [ext_resource type="PackedScene" uid="uid://w5id7xwh67gd" path="res://components/characters/Player.tscn" id="6_b3rk3"]
 [ext_resource type="Script" uid="uid://bwco6bkunh8er" path="res://scenes/Forest/tutorial1.gd" id="7_05okt"]
 [ext_resource type="PackedScene" uid="uid://b3ibniindnkp" path="res://components/tree/ForestTree.tscn" id="8_b60tc"]
+[ext_resource type="PackedScene" uid="uid://go5s6vxaxyt0" path="res://scenes/SceneShop.tscn" id="9_shop"]
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_2e40c"]
 polygon = PackedVector2Array(-22, -22, 22, -22, 22, 22, -22, 22)
@@ -342,6 +343,10 @@ horizontal_alignment = 1
 [node name="target_tree" parent="." unique_id=1634677490 instance=ExtResource("8_b60tc")]
 unique_name_in_owner = true
 position = Vector2(2101, 488.00003)
+
+[node name="SceneShop" parent="." unique_id=1789236455 instance=ExtResource("9_shop")]
+layer = 10
+visible = false
 
 [editable path="HUD/Control"]
 [editable path="HUD/Control/container/container/container_bottom/addMoney"]

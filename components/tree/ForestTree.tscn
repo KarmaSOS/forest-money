@@ -52,13 +52,13 @@ collision_bounce = 0.33
 
 [sub_resource type="Gradient" id="Gradient_3jpvo"]
 offsets = PackedFloat32Array(0, 0.48897058, 1)
-colors = PackedColorArray(1, 0.65, 0, 1, 0.77, 0.28233334, 0, 1, 0.95, 0.78976667, 0.532, 1)
+colors = PackedColorArray(0.65, 0.42, 0.22, 1, 0.45, 0.28, 0.13, 1, 0.8, 0.62, 0.4, 1)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_yfyt0"]
 gradient = SubResource("Gradient_3jpvo")
 
 [sub_resource type="Gradient" id="Gradient_x5atm"]
-colors = PackedColorArray(1, 0, 0.05000019, 1, 0, 0, 0, 0)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_ph85r"]
 gradient = SubResource("Gradient_x5atm")
@@ -71,9 +71,11 @@ emission_shape = 1
 emission_sphere_radius = 4.26
 direction = Vector3(1, -1, 0)
 spread = 75.0
-initial_velocity_min = 382.58
-initial_velocity_max = 382.58
-gravity = Vector3(0, 400, 0)
+initial_velocity_min = 120.0
+initial_velocity_max = 280.0
+gravity = Vector3(0, 600, 0)
+scale_min = 0.5
+scale_max = 1.2
 damping_max = 4.934
 color_ramp = SubResource("GradientTexture1D_ph85r")
 color_initial_ramp = SubResource("GradientTexture1D_yfyt0")
@@ -139,8 +141,8 @@ process_material = SubResource("ParticleProcessMaterial_8vrlf")
 unique_name_in_owner = true
 position = Vector2(0, -13.333333)
 emitting = false
-amount = 100
-lifetime = 20.0
+amount = 24
+lifetime = 0.9
 one_shot = true
 explosiveness = 1.0
 trail_lifetime = 10.0

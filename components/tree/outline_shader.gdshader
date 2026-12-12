@@ -5,10 +5,11 @@ uniform vec4 glow_color : source_color = vec4(1.0, 0.95, 0.7, 1.0); // Putih han
 uniform float glow_size : hint_range(0.0, 15.0) = 3.0; // Seberapa jauh cahaya menyebar
 uniform float glow_intensity : hint_range(0.0, 3.0) = 1.5; // Kecerahan cahaya
 uniform vec4 hit_tint : source_color = vec4(1.0, 1.0, 1.0, 1.0);
+uniform vec4 flash_color : source_color = vec4(1.0, 0.15, 0.15, 1.0); // warna kilatan saat kena hit (default merah utk api)
 
 void fragment() {
 	vec4 col = texture(TEXTURE, UV);
-	col.rgb = mix(col.rgb, vec3(1.0, 0.15, 0.15), 1.0 - hit_tint.g);
+	col.rgb = mix(col.rgb, flash_color.rgb, 1.0 - hit_tint.g);
 	
 	if (active) {
 		float total_alpha = 0.0;

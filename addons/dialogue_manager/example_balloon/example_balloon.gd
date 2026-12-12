@@ -45,7 +45,7 @@ var dialogue_line: DialogueLine:
 			apply_dialogue_line()
 		else:
 			# The dialogue has finished so close the balloon
-			get_tree().change_scene_to_file("res://scenes/SceneForest.tscn")
+			get_tree().change_scene_to_file("res://scenes/Forest/SceneForest.tscn")
 			
 ## A cooldown timer for delaying the balloon hide when encountering a mutation.
 var mutation_cooldown: Timer = Timer.new()

@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://hhlpuxo487gp" path="res://scripts/SceneShop.gd" id="1_mytob"]
 [ext_resource type="StyleBox" uid="uid://2ontj730nq21" path="res://assets/theme/Normal.tres" id="2_dabn2"]
 [ext_resource type="PackedScene" uid="uid://dd0e067mcmhss" path="res://components/buttons/buttonType.tscn" id="3_hlsfd"]
-[ext_resource type="ButtonGroup" uid="uid://bmanxp4emu5i2" path="res://assets/theme/sell_buy_button_group.tres" id="4_1bh7w"]
 [ext_resource type="PackedScene" uid="uid://bk86o30vv0bee" path="res://components/ItemCard.tscn" id="4_lp7l6"]
 [ext_resource type="PackedScene" uid="uid://dg8aiu1cghn8l" path="res://components/buttons/buttonAction.tscn" id="5_dabn2"]
 [ext_resource type="PackedScene" uid="uid://3cpgdhnmqsi5" path="res://components/message.tscn" id="6_hlsfd"]
@@ -249,54 +248,6 @@ theme_override_styles/normal = ExtResource("2_dabn2")
 theme_override_styles/hover = SubResource("StyleBoxFlat_gj36p")
 text = "X"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Panel/padding/main" unique_id=377747357]
-custom_minimum_size = Vector2(0, 24)
-custom_maximum_size = Vector2(-1, 24)
-layout_mode = 2
-
-[node name="buy_display" type="Button" parent="Panel/padding/main/HBoxContainer" unique_id=2006576623]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(100, 24)
-custom_maximum_size = Vector2(140, 24)
-layout_mode = 2
-focus_mode = 0
-theme_override_colors/font_color = Color(0.38, 0.38, 0.38, 1)
-theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
-theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 14
-theme_override_styles/normal = SubResource("StyleBoxFlat_brrrd")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_fvqcl")
-theme_override_styles/hover = SubResource("StyleBoxFlat_quqpr")
-theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_wp572")
-theme_override_styles/focus = SubResource("StyleBoxFlat_qhyl4")
-toggle_mode = true
-button_pressed = true
-button_group = ExtResource("4_1bh7w")
-text = "Buy"
-
-[node name="sell_display" type="Button" parent="Panel/padding/main/HBoxContainer" unique_id=1357224089]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(100, 24)
-custom_maximum_size = Vector2(140, 24)
-layout_mode = 2
-focus_mode = 0
-theme_override_colors/font_color = Color(0.38, 0.38, 0.38, 1)
-theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
-theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 14
-theme_override_styles/normal = SubResource("StyleBoxFlat_1bh7w")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_8l357")
-theme_override_styles/hover = SubResource("StyleBoxFlat_tolxs")
-theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_wp572")
-theme_override_styles/focus = SubResource("StyleBoxFlat_qhyl4")
-toggle_mode = true
-button_group = ExtResource("4_1bh7w")
-text = "sell"
-
 [node name="Content" type="HBoxContainer" parent="Panel/padding/main" unique_id=1242158779]
 layout_mode = 2
 size_flags_vertical = 3
@@ -422,15 +373,6 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_hlsfd")
 theme_override_styles/hover = SubResource("StyleBoxFlat_lp7l6")
 text = "buy()"
 
-[node name="sell" parent="Panel/padding/main/Content/VBoxContainer/HBoxContainer" unique_id=1023360878 instance=ExtResource("5_dabn2")]
-unique_name_in_owner = true
-visible = false
-layout_mode = 2
-theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
-theme_override_styles/normal = SubResource("StyleBoxFlat_hlsfd")
-theme_override_styles/hover = SubResource("StyleBoxFlat_lp7l6")
-text = "sell()"
-
 [node name="success" parent="." unique_id=678133043 instance=ExtResource("6_hlsfd")]
 visible = false
 
@@ -447,13 +389,10 @@ visible = false
 [node name="RichTextLabel" parent="fail/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(251748534, 1025669439) index="1" unique_id=1529379641]
 text = ""
 
-[connection signal="pressed" from="Panel/padding/main/HBoxContainer/buy_display" to="." method="_on_buy_display_pressed"]
-[connection signal="pressed" from="Panel/padding/main/HBoxContainer/sell_display" to="." method="_on_sell_display_pressed"]
 [connection signal="changed" from="Panel/padding/main/Content/VBoxContainer/HBoxContainer/HBoxContainer/VBoxContainer/quantity" to="." method="_on_amount_changed"]
 [connection signal="value_changed" from="Panel/padding/main/Content/VBoxContainer/HBoxContainer/HBoxContainer/VBoxContainer/quantity" to="." method="_on_quantity_value_changed"]
 [connection signal="value_changed" from="Panel/padding/main/Content/VBoxContainer/HBoxContainer/HBoxContainer/VBoxContainer/quantity" to="." method="_on_amount_value_changed"]
 [connection signal="pressed" from="Panel/padding/main/Content/VBoxContainer/HBoxContainer/buy" to="." method="_on_buy_pressed"]
-[connection signal="pressed" from="Panel/padding/main/Content/VBoxContainer/HBoxContainer/sell" to="." method="_on_sell_pressed"]
 [connection signal="pressed" from="success/MarginContainer/VBoxContainer/HBoxContainer/ok" to="." method="_on_success_pressed"]
 [connection signal="pressed" from="fail/MarginContainer/VBoxContainer/HBoxContainer/ok" to="." method="_on_fail_pressed"]
 

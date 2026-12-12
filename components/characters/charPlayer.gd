@@ -1,4 +1,5 @@
 extends CharacterBody2D
+const GameBalance = preload("res://data/gameBalance.gd")
 const HELD_ITEM_SCENE : PackedScene = preload("res://components/characters/held_item/held_item.tscn")
 const SPEED = 400.0
 const JUMP_VELOCITY = -400.0
@@ -84,6 +85,11 @@ func get_closest_targets(max_count: int) -> Array[Node2D]:
 	
 func execute_skill() -> void:
 	if current_held_item.is_empty():
+		return
+	
+	# benih pohon: tanam (bukan menyerang)
+	if current_held_item == GameBalance.SAPLING_ID:
+		ForestManager.plant_tree(global_position)
 		return
 		
 	var max_target: int = ItemDatabase.get_item(current_held_item).get("stats").get("max_target", 10)
