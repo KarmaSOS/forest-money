@@ -3,9 +3,7 @@ const GameBalance = preload("res://data/gameBalance.gd")
 
 const SAVE_PATH: String = "user://savegame.json"
 const DEFAULT_DATA: Dictionary = {
-	"first_ending_trigger": false,
 	"day": 1,
-	"energy": 100,
 	"money": 0,
 	"inventory": {
 		"adit_axe": 1
@@ -13,17 +11,17 @@ const DEFAULT_DATA: Dictionary = {
 }
 
 signal money_update(new_value: int)
-signal energy_update(new_value: int)
 signal inventory_update(item_id: String, new_value: int)
 signal stock_update(item_id: String, new_value: int)
 signal held_update(held_item: ItemData)
 signal day_update(new_value: int)
 signal flag_update(flag: String, value: bool)
+## pesan singkat untuk ditampilkan sebagai notifikasi di layar (mis. "Mendapat Biji Emas")
+signal notify(message: String)
 
 # item yang otomatis terjual di akhir hari
 const AUTO_SELL_ITEMS: Array[String] = ["log"]
 
-var first_ending_triggered = DEFAULT_DATA["first_ending_trigger"]
 var previous_scene_path: String = ""
 
 var held_item: ItemData= null:
@@ -36,10 +34,6 @@ var day: int = DEFAULT_DATA["day"]:
 		day = value
 		day_update.emit(day)
 	
-var energy: int = DEFAULT_DATA["energy"]:
-	set(value):
-		energy = value
-		energy_update.emit(energy)
 var money: int = DEFAULT_DATA["money"]:
 	set(value):
 		money = value
@@ -108,6 +102,46 @@ func is_item_unlocked(item_id: String) -> bool:
 	if item == null:
 		return false
 	return item.requires_flag.is_empty() or has_flag(item.requires_flag)
+
+# Hadiah dari NPC: hanya diberikan satu kali per item, aman dipanggil dari file dialog:
+#   do GameManager.give_reward_once("golden_seed")
+func give_reward_once(item_id: String, quantity: int = 1) -> bool:
+	var flag: String = "reward_" + item_id
+	if has_flag(flag):
+		return false
+	var item := ItemDatabase.get_item(item_id)
+	if item == null:
+		return false
+	set_flag(flag)
+	add_item(item_id, quantity)
+	AudioManager.play_sfx("pickup")
+	notify.emit("Mendapat %s" % item.item_name)
+	return true
+
+# Goddess membeli Biji Emas dan Pisang Emas milik player (harga tiap item ada di itemDatabase.gd)
+func sell_golden_items() -> int:
+	var earned: int = 0
+	var sold_names: Array[String] = []
+	for item_id in ["golden_seed", "golden_banana"]:
+		var qty: int = get_item_count(item_id)
+		if qty <= 0:
+			continue
+		var item := ItemDatabase.get_item(item_id)
+		var income: int = item.price * qty
+		if sell_item(item_id, qty):
+			earned += income
+			sold_names.append(item.item_name)
+	if earned > 0:
+		notify.emit("%s terjual: +%d gold" % [" & ".join(sold_names), earned])
+	return earned
+
+# Hapus semua kapak dari inventory (dipakai setelah player membakar hutan)
+func remove_axes() -> void:
+	var count: int = get_item_count("adit_axe")
+	if count > 0:
+		sub_item("adit_axe", count)
+	if held_item != null and held_item.id == "adit_axe":
+		held_item = null
 
 func is_final_day() -> bool:
 	return day >= GameBalance.FINAL_DAY
@@ -191,7 +225,6 @@ func save_game():
 func get_save_data() -> Dictionary:
 	return {
 		"day": day,
-		"energy": energy,
 		"money": money,
 		"inventory": inventory.duplicate(),
 		"flags": flags.duplicate(),
@@ -209,7 +242,6 @@ func load_game():
 		var parsed = JSON.parse_string(file.get_as_text())
 		if parsed is Dictionary:
 			day = parsed.get("day", DEFAULT_DATA["day"])
-			energy = parsed.get("energy", DEFAULT_DATA["energy"])
 			money = parsed.get("money", DEFAULT_DATA["money"])
 			inventory = parsed.get("inventory", DEFAULT_DATA["inventory"]).duplicate()
 			flags = parsed.get("flags", {}).duplicate()
@@ -224,7 +256,6 @@ func load_game():
 
 func reset_game():
 	day = DEFAULT_DATA["day"]
-	energy = DEFAULT_DATA["energy"]
 	money = DEFAULT_DATA["money"]
 	inventory = DEFAULT_DATA["inventory"].duplicate()
 	flags.clear()
@@ -235,12 +266,7 @@ func reset_game():
 	save_game()
 	print("Game telah di-reset ke kondisi awal!")
 
-	day = DEFAULT_DATA["day"]
-	energy = DEFAULT_DATA["energy"]
-	money = DEFAULT_DATA["money"]
-	save_game()
-	print("Game telah di-reset ke kondisi awal!")
-	
+
 func _ready():
 	restock_shop()
 	load_game()

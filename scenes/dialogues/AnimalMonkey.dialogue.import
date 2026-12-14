@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://tk21ux86dtux"
+path="res://.godot/imported/AnimalMonkey.dialogue-59dd55e62e97f74c1ec71f9574a99ebc.tres"
+
+[deps]
+
+source_file="res://scenes/dialogues/AnimalMonkey.dialogue"
+dest_files=["res://.godot/imported/AnimalMonkey.dialogue-59dd55e62e97f74c1ec71f9574a99ebc.tres"]
+
+[params]
+
+defaults=true

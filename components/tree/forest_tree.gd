@@ -64,6 +64,7 @@ func take_damage(amount: int, weapon: String) -> void:
 	if weapon == "adit_axe":
 		_play_hit_effect()
 	elif weapon == "jerrycan":
+		AudioManager.play_sfx("pour")
 		gasoline.emitting = true
 		tree_effects.append("oiled")
 	
@@ -87,6 +88,7 @@ func take_damage(amount: int, weapon: String) -> void:
 
 
 func _play_hit_effect() -> void:
+	AudioManager.play_sfx("chop", 0.08)
 	_shake_sprite()
 	if hit_particles:
 		hit_particles.restart()
@@ -109,15 +111,10 @@ func _play_hit_effect() -> void:
 			0.15
 		)
 
-func set_tree_type(type: String) -> void:
-	tree_type = type
-	_setup_tree_stats()
-	current_hp = max_hp
-
-
 func _fell_tree() -> void:
 	if is_felled: return
 	is_felled = true
+	AudioManager.play_sfx("tree_fall")
 	
 	if drop_amount > 0:
 		GameManager.add_item(drop_item_id, drop_amount)
@@ -155,6 +152,7 @@ func _shake_sprite() -> void:
 	shake_tween.tween_property(sprite, "position:x", base_sprite_pos.x, 0.03)
 
 func _burning() -> void:
+	AudioManager.play_sfx("fire")
 	while  is_inside_tree() and current_hp > 0:
 		await get_tree().create_timer(1.0).timeout
 		if not is_inside_tree():

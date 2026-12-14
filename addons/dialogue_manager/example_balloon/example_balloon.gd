@@ -79,6 +79,7 @@ var mutation_cooldown: Timer = Timer.new()
 func _ready() -> void:
 	balloon.hide()
 	DialogueManager.mutated.connect(_on_mutated)
+	dialogue_label.spoke.connect(_on_dialogue_label_spoke)
 
 	# If the responses menu doesn't have a next action set, use this one
 	if responses_menu.next_action.is_empty():
@@ -111,6 +112,12 @@ func _notification(what: int) -> void:
 		await dialogue_line.refresh()
 		if visible_ratio < 1:
 			dialogue_label.skip_typing()
+
+
+# bunyi ketikan: tiap 2 huruf (file: assets/audio/sfx/dialogue_blip)
+func _on_dialogue_label_spoke(letter: String, letter_index: int, _speed: float) -> void:
+	if letter_index % 2 == 0 and letter != " ":
+		AudioManager.play_sfx("dialogue_blip", 0.1)
 
 
 func show_poster() -> void:

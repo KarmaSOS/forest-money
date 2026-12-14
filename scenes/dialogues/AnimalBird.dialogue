@@ -1,0 +1,12 @@
+~ start
+
+Burung: Hey! Hey!
+Burung: Aku lihat kau selalu menolak tawaran orang itu ya, Bagus!! Jangan mau ya...
+Burung: Namaku Keru! Aku adalah Burung Kutilang!
+Burung: Aku suuuukaaaa sekali berbicara, jadi terima kasih banyak ya telah menjaga hutan ini!
+Burung: Sebagai imbalan, aku kasih ini ya!
+# Burung Kutilang memberikan Biji Emas (hanya satu kali, walau player bicara lagi)
+do GameManager.give_reward_once("golden_seed")
+Burung: Ah! Aku sudah dipanggil teman-temanku! Sampai jumpa lagi, manusia!!!
+
+=> END

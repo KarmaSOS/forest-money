@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://d0balm26lxtv1" path="res://assets/images/backgrounds/Main Menu.png" id="1_y4x85"]
 [ext_resource type="Script" uid="uid://b8k6b7f3j7wm3" path="res://scripts/start_button.gd" id="2_gnrmb"]
+[ext_resource type="Script" path="res://scripts/ScreenFit.gd" id="3_screenfit"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v0s4m"]
 bg_color = Color(0.8509804, 0.5411765, 0.13333334, 1)
@@ -28,6 +29,7 @@ corner_radius_bottom_left = 11
 corner_detail = 11
 
 [node name="Node2D" type="Node2D" unique_id=1444244573]
+script = ExtResource("3_screenfit")
 
 [node name="MainMenu" type="Sprite2D" parent="." unique_id=1556320814]
 position = Vector2(576.75, 322.25)

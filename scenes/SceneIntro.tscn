@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://ckvgyvclnwggo" path="res://addons/dialogue_manager/nodes/dialogue_label/dialogue_label.tscn" id="2_unj3c"]
 [ext_resource type="Script" uid="uid://bb52rsfwhkxbn" path="res://addons/dialogue_manager/nodes/responses_menu/dialogue_responses_menu.gd" id="3_0hj5x"]
 [ext_resource type="Texture2D" path="res://assets/images/ui/poster.png" id="poster_tex"]
+[ext_resource type="Script" path="res://scripts/CoverSprite.gd" id="cover_script"]
 [ext_resource type="Texture2D" uid="uid://b76c12mackh6n" path="res://assets/images/backgrounds/kamar_background.jpg" id="3_gqgeb"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_spyqn"]
@@ -121,6 +122,7 @@ dialogue_resource = ExtResource("2_ckxnd")
 auto_start = true
 
 [node name="KamarBackground" type="Sprite2D" parent="." unique_id=772386735]
+script = ExtResource("cover_script")
 position = Vector2(578.5, 326)
 scale = Vector2(1.6008403, 1.5116279)
 texture = ExtResource("3_gqgeb")

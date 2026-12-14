@@ -70,7 +70,7 @@ func _rebuild_slots() -> void:
 
 		if not Engine.is_editor_hint() and i < items.size() and items[i] is ItemData:
 			var icon: Texture2D = items[i].get("icon")	
-			slot_instance.set_icon(icon)
+			slot_instance.set_icon(icon, items[i])
 			
 	if selected_index >= 0 and selected_index < slots.size():
 		slots[selected_index].apply_select()
@@ -85,12 +85,15 @@ func _on_slot_unhovered(index: int) -> void:
 		slots[index].apply_select()
 
 func _on_slot_selected(index: int) -> void:
+	AudioManager.play_sfx("ui_select")
 	if slot_count <= 0:
 		return
 	slots[selected_index].apply_unhover()
 
 	if index == selected_index:
+		# batal memilih: item di tangan juga dilepas
 		selected_index = -1
+		_sync_held_item_to_game_manager()
 		return
 	
 	selected_index = index

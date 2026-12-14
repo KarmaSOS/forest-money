@@ -1,0 +1,11 @@
+~ start
+
+Monyet: Halo, manusia!
+Monyet: Terus lakukan apa yang kau lakukan! Jangan mau dengan tawaran orang mencurigakan itu.
+Monyet: Aku, Mona, dengan bangga akan membagikanmu ini!
+# Monyet memberikan Pisang Emas (hanya satu kali, walau player bicara lagi)
+do GameManager.give_reward_once("golden_banana")
+Monyet: Jadi... Kuharap.. Kau tidak seperti manusia rakus itu.
+Monyet: Hidup emang sulit, tapi janganlah menyerah untuk terus berjalan di jalan yang benar.
+
+=> END

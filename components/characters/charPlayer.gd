@@ -1,5 +1,6 @@
 extends CharacterBody2D
 const GameBalance = preload("res://data/gameBalance.gd")
+const ItemInfoPopup = preload("res://scripts/ItemInfoPopup.gd")
 const HELD_ITEM_SCENE : PackedScene = preload("res://components/characters/held_item/held_item.tscn")
 const SPEED = 400.0
 const JUMP_VELOCITY = -400.0
@@ -33,6 +34,7 @@ func _physics_process(delta: float) -> void:
 	# Handle jump.
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor() and not input_locked:
 		velocity.y = JUMP_VELOCITY
+		AudioManager.play_sfx("jump", 0.05)
 
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
@@ -63,9 +65,11 @@ func _on_held_update(held_item: ItemData) -> void:
 #	munculin item baru
 	if held_item != null:
 		current_item_node = HELD_ITEM_SCENE.instantiate()
-		current_item_node.set_texture(held_item.icon)
+		current_item_node.set_item(held_item)
 		hand_position.add_child(current_item_node)
 		current_held_item = held_item.id
+	else:
+		current_held_item = ""
 
 func _on_tree_entered(body: Area2D) -> void:
 	if not body in trees_in_range:
@@ -97,6 +101,16 @@ func execute_skill() -> void:
 	# benih pohon: tanam (bukan menyerang)
 	if current_held_item == GameBalance.SAPLING_ID:
 		ForestManager.plant_tree(global_position)
+		return
+	
+	# item informasi (Biji Emas, Pisang Emas): tampilkan pop up
+	var held_data := ItemDatabase.get_item(current_held_item)
+	if held_data != null and held_data.info_text != "":
+		if get_tree().get_nodes_in_group("item_info_popup").is_empty():
+			var popup := ItemInfoPopup.new()
+			get_tree().current_scene.add_child(popup)
+			popup.show_item(held_data)
+		get_viewport().set_input_as_handled()
 		return
 		
 	var max_target: int = ItemDatabase.get_item(current_held_item).get("stats").get("max_target", 10)

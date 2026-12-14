@@ -115,10 +115,12 @@ func _on_buy_pressed() -> void:
 	var bought_quantity: int = quantity
 	if GameManager.buy_item(selected_item.id, quantity):
 		print("Berhasil membeli: ", bought_name)
+		AudioManager.play_sfx("buy")
 		_show_toast("Berhasil membeli %s x%d" % [bought_name, bought_quantity], true)
 		reset_shop()
 		
 	else:
+		AudioManager.play_sfx("buy_fail")
 		_show_toast("Gagal membeli: gold tidak cukup atau stok habis", false)
 	
 	count_total_price()

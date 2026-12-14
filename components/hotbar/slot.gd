@@ -19,13 +19,16 @@ func _get_style() -> StyleBoxFlat:
 		add_theme_stylebox_override("panel", _style)
 	return _style
 
-func set_icon(icon: Texture2D) -> void:
+const IconAnimator = preload("res://scripts/IconAnimator.gd")
+
+func set_icon(icon: Texture2D, item: ItemData = null) -> void:
 	if icon == null:
 		return
 	# Gunakan get_node_or_null agar aman jika dipanggil sebelum _ready()
 	var rect = get_node_or_null("%icon")
 	if rect:
 		rect.texture = icon
+		IconAnimator.attach(rect, item)
 
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:

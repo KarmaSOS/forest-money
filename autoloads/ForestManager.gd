@@ -81,9 +81,6 @@ func register_tree(tree_type: String) -> void:
 		tree_counts[tree_type] += 1
 		initial_total_trees += 1
 
-func get_total_trees() -> int:
-	return tree_counts["young"] + tree_counts["old"] + tree_counts["dry"]
-
 func on_tree_fell(tree_type: String, tree_id: String) -> void:
 	remove_active_tree(tree_id)
 	DayCycle.record_tree_cut(tree_type)
@@ -99,6 +96,15 @@ func get_environmental_damage() -> float:
 		- DayCycle.get_total("trees_planted") * GameBalance.PLANT_RECOVERY
 	return maxf(0.0, raw_damage)
 
+# Batas kerusakan (6 pohon muda/kokoh ditebang = 30%)
+func get_damage_limit() -> float:
+	return GameBalance.DAMAGE_REFERENCE_KOKOH * GameBalance.DAMAGE_THRESHOLD_PERCENT / 100.0
+
+# true selama kerusakan hutan belum melewati batas. Menanam benih ikut menurunkan kerusakan,
+# jadi player yang sempat melewati batas bisa "pulih" lagi.
+func is_forest_healthy() -> bool:
+	return get_environmental_damage() <= get_damage_limit() + 0.0001
+
 func get_damage_percentage() -> float:
 	return get_environmental_damage() / GameBalance.DAMAGE_REFERENCE_KOKOH * 100.0
 
@@ -111,6 +117,7 @@ func plant_tree(world_position: Vector2 = Vector2.ZERO) -> bool:
 	
 	GameManager.sub_item(GameBalance.SAPLING_ID, 1)
 	DayCycle.record_planted()
+	AudioManager.play_sfx("plant", 0.06)
 	tree_planted.emit(world_position)
 	return true
 

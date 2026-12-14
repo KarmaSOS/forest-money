@@ -1,0 +1,104 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/charMissionNpc.gd" id="1_npc"]
+[ext_resource type="Texture2D" path="res://assets/images/avatar/bird_sheet.png" id="5_sheet"]
+[ext_resource type="PackedScene" uid="uid://dg8aiu1cghn8l" path="res://components/buttons/buttonAction.tscn" id="3_btn"]
+[ext_resource type="PackedScene" path="res://components/dialogue/NpcBalloon.tscn" id="4_balloon"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bird0"]
+atlas = ExtResource("5_sheet")
+region = Rect2(0, 0, 76, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bird1"]
+atlas = ExtResource("5_sheet")
+region = Rect2(76, 0, 76, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bird2"]
+atlas = ExtResource("5_sheet")
+region = Rect2(152, 0, 76, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bird3"]
+atlas = ExtResource("5_sheet")
+region = Rect2(228, 0, 76, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bird4"]
+atlas = ExtResource("5_sheet")
+region = Rect2(304, 0, 76, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bird5"]
+atlas = ExtResource("5_sheet")
+region = Rect2(380, 0, 76, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bird6"]
+atlas = ExtResource("5_sheet")
+region = Rect2(456, 0, 76, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bird7"]
+atlas = ExtResource("5_sheet")
+region = Rect2(532, 0, 76, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bird"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bird0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bird1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bird2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bird3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bird4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bird5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bird6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bird7")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_npc"]
+radius = 150.0
+
+[node name="Npc" type="Node2D"]
+script = ExtResource("1_npc")
+balloon_scene = ExtResource("4_balloon")
+dialogue_path = "res://scenes/dialogues/AnimalBird.dialogue"
+accepted_cue = ""
+bob_height = 6.0
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -170)
+sprite_frames = SubResource("SpriteFrames_bird")
+autoplay = "default"
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, -100)
+shape = SubResource("CircleShape2D_npc")
+
+[node name="Interact" parent="." instance=ExtResource("3_btn")]
+offset_left = -60.0
+offset_top = -245
+offset_right = 61.0
+offset_bottom = -213
+focus_mode = 0
+text = "press \"F\""
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_body_exited"]
+[connection signal="pressed" from="Interact" to="." method="_on_interact_pressed"]

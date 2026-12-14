@@ -3,7 +3,12 @@ const GameBalance = preload("res://data/gameBalance.gd")
 
 const TREE: PackedScene = preload("uid://b3ibniindnkp")
 const NPC_SCENE: PackedScene = preload("res://components/characters/MissionNpc.tscn")
+const BIRD_SCENE: PackedScene = preload("res://components/characters/AnimalBird.tscn")
+const MONKEY_SCENE: PackedScene = preload("res://components/characters/AnimalMonkey.tscn")
+const GODDESS_SCENE: PackedScene = preload("res://components/characters/Goddess.tscn")
 const NPC_X: float = 1600.0
+const ANIMAL_X: float = 1650.0
+const GODDESS_X: float = 500.0 # sisi kiri map, menghadap ke kanan
 const SAPLING_TEXTURE: Texture2D = preload("res://assets/images/items/young.png")
 
 @onready var spawn_start: float = %spawnStart.position.x
@@ -19,8 +24,9 @@ func _ready() -> void:
 	
 	spawn_trees()
 	_setup_map_bounds()
-	_spawn_npc()
+	_spawn_npcs()
 	ForestManager.tree_planted.connect(_on_tree_planted)
+	GameManager.notify.connect(_show_notification)
 
 func spawn_trees() -> void:
 	for data in ForestManager.active_trees:
@@ -69,10 +75,76 @@ func _add_wall(center_x: float) -> void:
 	wall.add_child(shape)
 	add_child(wall)
 
-# NPC misi hanya muncul di hari tertentu (GameBalance.NPC_DAYS)
-func _spawn_npc() -> void:
-	if not GameManager.day in GameBalance.NPC_DAYS:
-		return
-	var npc: Node2D = NPC_SCENE.instantiate()
-	npc.position = Vector2(NPC_X, ground)
+# NPC yang muncul tergantung hari
+func _spawn_npcs() -> void:
+	var day: int = GameManager.day
+	
+	# Hari 7: kalau player menolak Mysterious Figure, dia pergi dan Goddess muncul di kiri
+	if day == GameBalance.FINAL_DAY and GameManager.has_flag("figure_rejected_final"):
+		if not GameManager.has_flag("goddess_done"):
+			_add_npc(GODDESS_SCENE.instantiate(), GODDESS_X)
+	elif day in GameBalance.NPC_DAYS:
+		var figure: Node2D = NPC_SCENE.instantiate()
+		if day == GameBalance.FINAL_DAY:
+			figure.vanish_on_day = GameBalance.FINAL_DAY
+			figure.vanish_requires_healthy_forest = true # tanpa hutan yang sehat, Goddess tidak datang
+			figure.vanished.connect(_on_figure_vanished)
+		_add_npc(figure, NPC_X)
+	
+	# Hewan pemberi petunjuk: tiap hari dicek sendiri-sendiri. Muncul kalau kerusakan hutan tidak
+	# melewati batas (menanam benih ikut dihitung) dan player belum menerima tawaran Mysterious Figure.
+	# Tidak ketemu burung di hari 3 tidak menutup kesempatan bertemu monyet di hari 5.
+	if ForestManager.is_forest_healthy() and not GameManager.has_flag("mission_accepted"):
+		if day == GameBalance.BIRD_DAY:
+			_add_npc(BIRD_SCENE.instantiate(), ANIMAL_X)
+		elif day == GameBalance.MONKEY_DAY:
+			_add_npc(MONKEY_SCENE.instantiate(), ANIMAL_X)
+
+func _add_npc(npc: Node2D, x: float) -> void:
+	npc.position = Vector2(x, ground)
 	add_child(npc)
+
+func _on_figure_vanished() -> void:
+	_show_notification("Seseorang memanggilmu dari kiri.")
+	await get_tree().create_timer(0.9).timeout
+	_add_npc(GODDESS_SCENE.instantiate(), GODDESS_X)
+
+# Notifikasi kecil di kiri atas, hilang sendiri
+var _notification_layer: CanvasLayer = null
+
+func _show_notification(text: String) -> void:
+	AudioManager.play_sfx("notify")
+	if is_instance_valid(_notification_layer):
+		_notification_layer.queue_free() # ganti notifikasi lama
+	var layer := CanvasLayer.new()
+	_notification_layer = layer
+	layer.layer = 40
+	add_child(layer)
+	
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.16, 0.12, 0.22, 0.96)
+	style.border_color = Color(0.72, 0.58, 0.92)
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(6)
+	style.content_margin_left = 18.0
+	style.content_margin_right = 18.0
+	style.content_margin_top = 8.0
+	style.content_margin_bottom = 8.0
+	
+	var label := Label.new()
+	label.text = text
+	label.add_theme_font_size_override("font_size", 18)
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", style)
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	panel.add_child(label)
+	layer.add_child(panel)
+	panel.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	panel.position = Vector2(24, 84) # di bawah tombol musik (kiri atas)
+	
+	panel.modulate.a = 0.0
+	var tween := create_tween()
+	tween.tween_property(panel, "modulate:a", 1.0, 0.25)
+	tween.tween_interval(3.5)
+	tween.tween_property(panel, "modulate:a", 0.0, 0.6)
+	tween.tween_callback(layer.queue_free)

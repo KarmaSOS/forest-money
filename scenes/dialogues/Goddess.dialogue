@@ -1,0 +1,72 @@
+~ start
+
+Goddess: Manusia.
+Goddess: Engkau patut dipuji atas keyakinanmu. Dengan ini aku akan memberikanmu sebuah kesempatan untuk membalas kebaikanmu.
+
+Goddess: Ingat dengan burung kutilang yang berkicau dengan penuh keceriaan?
+Goddess: Siapa namanya?
+
+- Keru
+	Goddess: Benar, Keru, dia adalah seekor burung kutilang yang riang dan gemar bercerita.
+	=> question_1
+- Tilia
+	Goddess: Engkau tidak mengingatnya ya.. Tidak apa-apa. Namanya Keru.
+	=> question_1
+	
+~ question_1
+Goddess: Dia memberikan sesuatu kepadamu. 
+Goddess: Sesuatu.. fakta..
+Goddess: Apa warna telur burung kutilang?
+
+- Merah jambu berbintik ungu atau abu-abu
+	do GameManager.set_flag("goddess_q1_correct")
+	Goddess: Bagus. Engkau mengingatnya.
+	=> question_2
+- Merah jambu berbintik kecoklatan atau hitam
+	Goddess: ..Sayang sekali, engkau salah.
+	=> not_quite
+	
+~ question_2
+
+Goddess: Bagus.. Selanjutnya, apakah engkau mengingat siapa monyet yang bijak itu?
+- Si Moya
+	Goddess: Fufu.. Sayangnya engkau salah, dia bernama Mona.
+- Si Mona 
+	Goddess: Benar.. Engkau mengingatnya dengan baik.
+
+Goddess: Dia dengan bangga memberikan hartanya, sebuah fakta. 
+Goddess: Tahukah engkau, apakah perbedaan dari seekor monyet dengan kera?
+- Monyet punya ekor panjang, Kera punya ekor pendek.
+	Goddess: Tidak Tepat.
+	=> not_quite
+- Monyet punya ekor, Kera tidak punya.
+	do GameManager.set_flag("goddess_q2_correct")
+	Goddess: Bagus, engkau benar.
+	=> finish
+
+~ not_quite
+Goddess: ... Sayang sekali, Mungkin di lain waktu, engkau akan lebih mengingat dan memperhatikannya kembali.
+Goddess: Jangan menganggap remeh, suatu pemberian yang berharga dari mereka.
+Goddess: Sampai jumpa, ketika waktu 'kan menyadarkanmu, betapa pentingnya.. Menghargai.
+do GameManager.set_flag("goddess_done")
+=> END  
+
+~ finish
+
+Goddess: Engkau telah melakukan hal baik, dan mengingatnya dengan baik.
+Goddess: Dengan ini, aku memberikanmu sebuah hadiah, hadiah berharga.
+
+# Goddess membeli Biji Emas dan Pisang Emas dari player (harga di itemDatabase.gd, total 2000 gold)
+do GameManager.sell_golden_items()
+
+# Teks di bawah diketik pelan ([speed=...] makin kecil = makin lambat)
+Goddess: Hidup memang berat.. Hingga mungkin menggodamu tuk berbuat jahat. 
+Goddess: Tapi, engkau telah membuktikan, bahwa kebaikan membawa ketentraman. 
+Goddess: [speed=0.35]Usahamu takkan mengkhianatimu.. Perjalanan inilah.. adalah bukti bahwa engkau... 
+
+Goddess: [speed=0.2]Berharga.
+
+# Setelah dialog ini selesai, Goddess langsung menghilang (flag dibaca oleh Goddess.tscn: vanish_if_flag)
+do GameManager.set_flag("goddess_done")
+
+=> END

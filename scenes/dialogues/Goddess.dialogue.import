@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://671lm862wlbj"
+path="res://.godot/imported/Goddess.dialogue-9d85345e327580d0d824595610b0d016.tres"
+
+[deps]
+
+source_file="res://scenes/dialogues/Goddess.dialogue"
+dest_files=["res://.godot/imported/Goddess.dialogue-9d85345e327580d0d824595610b0d016.tres"]
+
+[params]
+
+defaults=true

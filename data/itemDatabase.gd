@@ -21,6 +21,43 @@ const RAW_ITEMS: Array[Dictionary] = [
 		"effects": []
 	},
 	{
+		"id": "golden_seed",
+		"in_shop": false,
+		"item_name": "Biji Emas",
+		"type": "material",
+		"price": 1000,
+		"short_desc": "hadiah dari burung kutilang",
+		"info_text": "Telur burung kutilang berwarna merah jambu dengan bintik-bintik halus berwarna ungu atau abu-abu.",
+		"icon_path": "res://assets/images/icons/golden_seed.png",
+		"stackable": true,
+		"max_stack": 99,
+		"stats": {
+			"max_target": 0,
+			"damage": 0
+		},
+		"effects": []
+	},
+	{
+		"id": "golden_banana",
+		"in_shop": false,
+		"item_name": "Pisang Emas",
+		"type": "material",
+		"price": 1000,
+		"short_desc": "hadiah dari monyet",
+		"info_text": "Monyet memiliki ekor, sedangkan kera umumnya tidak memiliki ekor.",
+		"icon_path": "res://assets/images/icons/golden_banana.png",
+		"icon_sheet": "res://assets/images/icons/golden_banana_sheet.png",
+		"icon_frame_count": 2,
+		"icon_fps": 10.0,
+		"stackable": true,
+		"max_stack": 99,
+		"stats": {
+			"max_target": 0,
+			"damage": 0
+		},
+		"effects": []
+	},
+	{
 		"id": "adit_axe",
 		"in_shop": false,
 		"item_name": "Kapak adid",

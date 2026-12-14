@@ -9,6 +9,11 @@ const FINAL_DAY: int = 7
 # --- NPC misi "bakar hutan" muncul di hari ini ---
 const NPC_DAYS: Array[int] = [2, 4, 6, 7]
 
+# --- NPC hewan pemberi petunjuk & Goddess: hanya muncul kalau kerusakan hutan belum melewati
+# batas (DAMAGE_THRESHOLD_PERCENT). Menanam benih menurunkan kerusakan, jadi bisa "pulih" lagi. ---
+const BIRD_DAY: int = 3     # burung melayang
+const MONKEY_DAY: int = 5   # monyet
+
 # --- tipe pohon yang dihitung di statistik ---
 # (jumlah spawn young/old ada di spawn_config pada ForestManager.gd)
 const TYPE_TUA: String = "dry"                       # pohon tanpa daun, aman

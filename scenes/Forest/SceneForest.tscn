@@ -6,7 +6,6 @@
 [ext_resource type="PackedScene" uid="uid://b4fr2vji4r8xt" path="res://components/hud/HUD.tscn" id="4_ao6we"]
 [ext_resource type="PackedScene" uid="uid://bnliqmofyqxtk" path="res://components/kill_zone.tscn" id="5_8aq3c"]
 [ext_resource type="PackedScene" uid="uid://w5id7xwh67gd" path="res://components/characters/Player.tscn" id="6_b3rk3"]
-[ext_resource type="Script" uid="uid://bwco6bkunh8er" path="res://scenes/Forest/tutorial1.gd" id="7_05okt"]
 [ext_resource type="PackedScene" uid="uid://b3ibniindnkp" path="res://components/tree/ForestTree.tscn" id="8_b60tc"]
 [ext_resource type="PackedScene" uid="uid://go5s6vxaxyt0" path="res://scenes/SceneShop.tscn" id="9_shop"]
 
@@ -313,32 +312,6 @@ position = Vector2(1241, 438)
 
 [node name="LightOccluder2D" type="LightOccluder2D" parent="." unique_id=1910228495]
 occluder = SubResource("OccluderPolygon2D_8vrlf")
-
-[node name="Tutorial" type="CanvasLayer" parent="." unique_id=1407728941 node_paths=PackedStringArray("player", "target_tree")]
-script = ExtResource("7_05okt")
-player = NodePath("../Player")
-target_tree = NodePath("../target_tree")
-
-[node name="PanelContainer" type="PanelContainer" parent="Tutorial" unique_id=412896447]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_05okt")
-
-[node name="VBoxContainer" type="VBoxContainer" parent="Tutorial/PanelContainer" unique_id=1121445364]
-layout_mode = 2
-mouse_filter = 2
-
-[node name="tutorial_instruction" type="Label" parent="Tutorial/PanelContainer/VBoxContainer" unique_id=1900007339]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_vertical = 3
-text = "Guide
-"
-horizontal_alignment = 1
 
 [node name="target_tree" parent="." unique_id=1634677490 instance=ExtResource("8_b60tc")]
 unique_name_in_owner = true

@@ -1,26 +1,76 @@
-# Dialog NPC misi "bakar hutan". Isi teks di tempat yang bertanda (isi ...).
-# - "NPC:" di awal baris = nama yang tampil di kotak dialog (ganti sesuai nama karakter).
-# - "~ judul" = titik mulai dialog. "start" dipakai saat pertama bertemu,
-#   "already_accepted" dipakai kalau misi sudah diterima dan player bertemu NPC lagi.
-# - "do GameManager.accept_mission()" membuka rute bakar hutan (bensin & korek muncul di shop).
-# - Hari saat ini bisa dicek dengan: if GameManager.day >= 4  (lalu baris yang menjorok)
-
 ~ start
+
+if GameManager.day == 2
+	=> day_2
+elif GameManager.day == 4
+	=> day_4
+elif GameManager.day == 6
+	=> day_6
+else
+	=> day_7
+
+
+~ day_2
 
 Mysterious Figure: Hey.
 Mysterious Figure: Aku dengar kau membutuhkan banyak uang, aku mempunyai tawaran yang menarik untukmu.
 Mysterious Figure: Kau hanya perlu membakar dan membuka lahan di hutan, hutang yang perlu kamu bayar itu akan kami lunasin.
 Mysterious Figure: Gimana? Tertarik?
 
-- (isi pilihan: ..Baiklah
+- ...Baiklah.
 	do GameManager.accept_mission()
 	Mysterious Figure: Bagus. Beli Bensin dan Korek di Toko, kami tunggu kabarmu.
 	=> END
-- (isi pilihan: Tidak dulu.
+- Tidak dulu.
 	Mysterious Figure: Hmph. Sayang sekali, tapi aku akan datang kembali lagi.
 	=> END
 
+
+~ day_4
+
+Mysterious Figure: Kesusahan? Jangan naif deh.
+Mysterious Figure: Gimana? Udah siap buat menerima tawaranku? Kau bakar dan buka lahan untukku, Utangmu akan lunas.
+
+- ..Baiklah
+	do GameManager.accept_mission()
+	Mysterious Figure: Bagus. Beli Bensin dan Korek di Toko, kami tunggu kabarmu.
+	=> END
+- Tidak.
+	Mysterious Figure: Ck, Dasar sok pejuang.
+	=> END
+
+
+~ day_6
+
+Mysterious Figure: Masih bertahan dengan ideologimu itu?
+Mysterious Figure: Ayolah, perutmu gak akan dapat terisi dengan sok berlagak seperti pahlawan.
+Mysterious Figure: Kau butuh ambisi, dan akulah yang memberikan peluangnya.
+Mysterious Figure: Mau jadi kaya? Mau keluar dari jeratan miskin itu? Gimana?
+
+- ..Iya, Aku mau.
+	do GameManager.accept_mission()
+	Mysterious Figure: Bagus. Beli Bensin dan Korek di Toko, kami tunggu kabarmu.
+	=> END
+- Pergilah sana.
+	Mysterious Figure: ...
+	=> END
+
+
+~ day_7
+
+Mysterious Figure: Hari terakhir.
+Mysterious Figure: Dan ini terakhir kalinya aku menawarkan kesempatan ini.
+
+- ..Aku mau
+	do GameManager.accept_mission()
+	Mysterious Figure: Bagus. Beli Bensin dan Korek di Toko, kami tunggu kabarmu.
+	=> END
+- Pergilah sana
+	Mysterious Figure: Dasar sok pahlawan.
+	=> END
+
+
 ~ already_accepted
 
-Mysterious Figure: Bagaimana? Sudah?
+Mysterious Figure: Lanjutkan.
 => END

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://dg2i1wrgu8c3g"
+path="res://.godot/imported/AnimalBird.dialogue-9ac80f57004750d0e4f1a4b5980d44dc.tres"
+
+[deps]
+
+source_file="res://scenes/dialogues/AnimalBird.dialogue"
+dest_files=["res://.godot/imported/AnimalBird.dialogue-9ac80f57004750d0e4f1a4b5980d44dc.tres"]
+
+[params]
+
+defaults=true

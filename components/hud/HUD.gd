@@ -19,6 +19,10 @@ func _process(delta: float) -> void:
 	pass
 
 
+func _on_to_guide_pressed() -> void:
+	$GuideBook.open()
+
+
 func _on_to_shop_pressed() -> void:
 	# Kalau scene yang sedang aktif punya node "SceneShop" (mis. SceneForest),
 	# buka shop sebagai overlay, tidak pindah scene.
@@ -30,6 +34,7 @@ func _on_to_shop_pressed() -> void:
 
 
 func _on_to_sleep_pressed() -> void:
+	AudioManager.play_sfx("sleep")
 	GameManager.goto_scene("res://scenes/SceneSummary.tscn")
 
 

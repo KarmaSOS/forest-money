@@ -66,6 +66,8 @@ func _roll_random_expense(day: int) -> void:
 
 func begin_next_day() -> void:
 	GameManager.day += 1
+	if GameManager.has_flag("forest_burned"):
+		GameManager.remove_axes() # setelah membakar, player hanya punya bensin dan korek
 	ForestManager.reset_daily_trees()   # 27 Tua + 20 Kokoh tersedia lagi
 	_begin_day()
 
@@ -119,9 +121,12 @@ func settle_night() -> Dictionary:
 	var total_expenses: int = mandatory + random_cost
 	
 	# 9. survival check (pembelian benih sudah dipotong saat membeli)
-	var survived: bool = GameManager.money >= total_expenses
+	# Setelah hutan dibakar player tidak punya kapak lagi, jadi selalu dianggap selamat
+	# (gold tidak pernah di bawah 0).
+	var burned: bool = GameManager.has_flag("forest_burned")
+	var survived: bool = burned or GameManager.money >= total_expenses
 	if survived:
-		GameManager.money -= total_expenses
+		GameManager.money = maxi(0, GameManager.money - total_expenses)
 	
 	# 7-8. simpan statistik hari ini (log sudah 0 setelah dijual)
 	today["settled"] = true
@@ -131,7 +136,7 @@ func settle_night() -> Dictionary:
 	if not survived:
 		next_ending = "GAGAL_SURVIVE"
 	elif GameManager.is_final_day():
-		next_ending = evaluate_final_ending()
+		next_ending = "BAKAR_HUTAN" if burned else evaluate_final_ending()
 	
 	last_result = {
 		"day": GameManager.day,
@@ -151,7 +156,7 @@ func settle_night() -> Dictionary:
 
 func evaluate_final_ending() -> String:
 	# Planting tidak wajib untuk best ending; planting hanya menurunkan damage.
-	if ForestManager.get_damage_percentage() > GameBalance.DAMAGE_THRESHOLD_PERCENT:
+	if not ForestManager.is_forest_healthy():
 		return "TEBANG_LIAR"
 	return "TEBANG_TUA_TANAM_LAGI"
 
@@ -167,9 +172,9 @@ func finish_game(ending_id: String) -> void:
 	GameManager.goto_scene(path)
 
 
-# BAKAR_HUTAN: prioritas tertinggi, langsung terjadi
+# Membakar hutan hanya menandai "rute bakar hutan". Ending BAKAR_HUTAN baru terjadi di hari terakhir.
 func _on_forest_burned() -> void:
-	finish_game("BAKAR_HUTAN")
+	GameManager.set_flag("forest_burned")
 
 
 # ---------------------------------------------------------------- reset / save
