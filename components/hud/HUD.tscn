@@ -2,15 +2,14 @@
 
 [ext_resource type="Script" uid="uid://csen0ivqc5xqo" path="res://components/hud/HUD.gd" id="1_g02rk"]
 [ext_resource type="PackedScene" uid="uid://crcna6ea1mxe6" path="res://components/infoResources.tscn" id="2_2ossi"]
-[ext_resource type="Texture2D" path="res://assets/images/icons/log.png" id="4_swc3y"]
-[ext_resource type="Texture2D" uid="uid://cwtvaymmq4e4" path="res://assets/images/icons/Coin assets.png" id="5_f4gyg"]
-[ext_resource type="Texture2D" path="res://assets/images/icons/shop_icon.png" id="9_shopicon"]
-[ext_resource type="Texture2D" path="res://assets/images/icons/sleep_sheet.png" id="10_sleepsheet"]
-[ext_resource type="Script" path="res://scripts/HoverAnimButton.gd" id="11_hoveranim"]
-[ext_resource type="Script" path="res://scripts/GuideBook.gd" id="12_guidebook"]
-[ext_resource type="Texture2D" path="res://assets/images/icons/guide_icon.png" id="13_guideicon"]
+[ext_resource type="Texture2D" uid="uid://fon4w0efkmbg" path="res://assets/images/icons/log.png" id="4_swc3y"]
 [ext_resource type="StyleBox" uid="uid://2ontj730nq21" path="res://assets/theme/Normal.tres" id="6_swc3y"]
 [ext_resource type="PackedScene" uid="uid://ccpykfbkyrl5t" path="res://components/hotbar/hotbar.tscn" id="8_i6s0m"]
+[ext_resource type="Texture2D" uid="uid://cqrj2dm5woptw" path="res://assets/images/icons/shop_icon.png" id="9_shopicon"]
+[ext_resource type="Texture2D" uid="uid://c1ujqcdq5u6bk" path="res://assets/images/icons/sleep_sheet.png" id="10_sleepsheet"]
+[ext_resource type="Script" uid="uid://jso2nbabl635" path="res://scripts/HoverAnimButton.gd" id="11_hoveranim"]
+[ext_resource type="Script" uid="uid://cyvy17qppgvp5" path="res://scripts/GuideBook.gd" id="12_guidebook"]
+[ext_resource type="Texture2D" uid="uid://fwvf8nt5iavk" path="res://assets/images/icons/guide_icon.png" id="13_guideicon"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f4gyg"]
 content_margin_left = 4.0
@@ -30,6 +29,10 @@ atlas = ExtResource("10_sleepsheet")
 region = Rect2(0, 0, 62, 64)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_daypanel"]
+content_margin_left = 22.0
+content_margin_top = 8.0
+content_margin_right = 22.0
+content_margin_bottom = 8.0
 bg_color = Color(0.1, 0.12, 0.16, 0.93)
 border_width_left = 2
 border_width_top = 2
@@ -40,10 +43,6 @@ corner_radius_top_left = 6
 corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
-content_margin_left = 22.0
-content_margin_top = 8.0
-content_margin_right = 22.0
-content_margin_bottom = 8.0
 
 [node name="UI" type="Control" unique_id=1962362687]
 layout_mode = 3
@@ -90,7 +89,6 @@ icon_texture = ExtResource("4_swc3y")
 
 [node name="Coin" parent="container/container/container_top/RESOURCES" unique_id=175599181 instance=ExtResource("2_2ossi")]
 layout_mode = 2
-icon_texture = ExtResource("5_f4gyg")
 
 [node name="space" type="Control" parent="container/container" unique_id=120751023]
 layout_mode = 2
@@ -118,30 +116,28 @@ theme_override_styles/normal = ExtResource("6_swc3y")
 text = "getBack()"
 
 [node name="toShop" type="Button" parent="container/container/container_bottom" unique_id=916698627]
-metadata/no_click_sound = true
 custom_minimum_size = Vector2(72, 72)
 custom_maximum_size = Vector2(-1, 72)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_f4gyg")
 tooltip_text = "shop"
+theme_override_styles/normal = SubResource("StyleBoxFlat_f4gyg")
 icon = ExtResource("9_shopicon")
 icon_alignment = 1
+metadata/no_click_sound = true
 
 [node name="toSleep" type="Button" parent="container/container/container_bottom" unique_id=1739775548]
 custom_minimum_size = Vector2(72, 72)
 custom_maximum_size = Vector2(-1, 72)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_f4gyg")
 tooltip_text = "sleep"
+theme_override_styles/normal = SubResource("StyleBoxFlat_f4gyg")
 icon = SubResource("AtlasTexture_sleep0")
 icon_alignment = 1
 script = ExtResource("11_hoveranim")
 sheet = ExtResource("10_sleepsheet")
-frame_size = Vector2i(62, 64)
 
 [node name="DayPanel" type="PanelContainer" parent="." unique_id=1920001010]
 custom_minimum_size = Vector2(250, 0)
-mouse_filter = 2
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -149,6 +145,7 @@ anchor_right = 0.5
 offset_top = 20.0
 offset_bottom = 20.0
 grow_horizontal = 2
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_daypanel")
 
 [node name="DayBox" type="VBoxContainer" parent="DayPanel" unique_id=1920001011]
@@ -195,9 +192,9 @@ offset_top = -40.0
 offset_right = 68.0
 offset_bottom = 40.0
 grow_vertical = 2
+tooltip_text = "guide"
 focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxFlat_f4gyg")
-tooltip_text = "guide"
 icon = ExtResource("13_guideicon")
 icon_alignment = 1
 
