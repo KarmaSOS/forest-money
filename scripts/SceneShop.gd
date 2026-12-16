@@ -56,6 +56,7 @@ func _ready() -> void:
 	_refresh_items(types[0])
 
 func open_shop() -> void:
+	AudioManager.play_sfx("shop_open")
 	show()
 	_refresh_items("all")
 #
@@ -64,6 +65,7 @@ func _on_filter_pressed(item_type: String) -> void:
 
 
 func _on_close_pressed() -> void:
+	AudioManager.play_sfx("shop_close")
 	hide()
 
 

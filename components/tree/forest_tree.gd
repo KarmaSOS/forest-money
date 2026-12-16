@@ -68,6 +68,8 @@ func take_damage(amount: int, weapon: String) -> void:
 		gasoline.emitting = true
 		tree_effects.append("oiled")
 	
+	if weapon == "korek_api":
+		AudioManager.play_sfx("match_hit")
 	if weapon == "korek_api" and tree_effects.has("oiled"):
 		fire.show()
 		_burning()
@@ -115,6 +117,7 @@ func _fell_tree() -> void:
 	if is_felled: return
 	is_felled = true
 	AudioManager.play_sfx("tree_fall")
+	AudioManager.stop_loop(_burn_sound)
 	
 	if drop_amount > 0:
 		GameManager.add_item(drop_item_id, drop_amount)
@@ -151,8 +154,12 @@ func _shake_sprite() -> void:
 	shake_tween.tween_property(sprite, "position:x", base_sprite_pos.x + 2.0, 0.03)
 	shake_tween.tween_property(sprite, "position:x", base_sprite_pos.x, 0.03)
 
+var _burn_sound: AudioStreamPlayer2D = null
+
 func _burning() -> void:
 	AudioManager.play_sfx("fire")
+	if _burn_sound == null:
+		_burn_sound = AudioManager.play_loop_2d(self, "tree_burn") # api menyala selama pohon terbakar
 	while  is_inside_tree() and current_hp > 0:
 		await get_tree().create_timer(1.0).timeout
 		if not is_inside_tree():

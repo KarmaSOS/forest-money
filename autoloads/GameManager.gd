@@ -132,6 +132,7 @@ func sell_golden_items() -> int:
 			earned += income
 			sold_names.append(item.item_name)
 	if earned > 0:
+		AudioManager.play_sfx("coin")
 		notify.emit("%s terjual: +%d gold" % [" & ".join(sold_names), earned])
 	return earned
 

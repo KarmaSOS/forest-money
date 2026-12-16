@@ -115,9 +115,9 @@ func _notification(what: int) -> void:
 
 
 # bunyi ketikan: tiap 2 huruf (file: assets/audio/sfx/dialogue_blip)
-func _on_dialogue_label_spoke(letter: String, letter_index: int, _speed: float) -> void:
-	if letter_index % 2 == 0 and letter != " ":
-		AudioManager.play_sfx("dialogue_blip", 0.1)
+func _on_dialogue_label_spoke(_letter: String, letter_index: int, _speed: float) -> void:
+	var speaker: String = dialogue_line.character if dialogue_line != null else ""
+	AudioManager.play_dialogue_voice(speaker, dialogue_label.get_parsed_text(), letter_index)
 
 
 func show_poster() -> void:

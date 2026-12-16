@@ -7,6 +7,8 @@ var _result: Dictionary = {}
 
 func _ready() -> void:
 	_result = DayCycle.settle_night()
+	if int(_result["revenue"]) > 0:
+		AudioManager.play_sfx("coin")
 	_show_report(_result)
 
 

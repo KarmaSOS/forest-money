@@ -113,6 +113,9 @@ func execute_skill() -> void:
 		get_viewport().set_input_as_handled()
 		return
 		
+	if current_held_item == "adit_axe":
+		AudioManager.play_sfx("axe_swing", 0.05)
+	
 	var max_target: int = ItemDatabase.get_item(current_held_item).get("stats").get("max_target", 10)
 	var damage: int = ItemDatabase.get_item(current_held_item).get("stats").get("damage", 10)
 	var targets := get_closest_targets(max_target)
