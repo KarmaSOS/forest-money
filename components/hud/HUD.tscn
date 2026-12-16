@@ -10,7 +10,6 @@
 [ext_resource type="Script" path="res://scripts/GuideBook.gd" id="12_guidebook"]
 [ext_resource type="Texture2D" path="res://assets/images/icons/guide_icon.png" id="13_guideicon"]
 [ext_resource type="StyleBox" uid="uid://2ontj730nq21" path="res://assets/theme/Normal.tres" id="6_swc3y"]
-[ext_resource type="PackedScene" uid="uid://dg8aiu1cghn8l" path="res://components/buttons/buttonAction.tscn" id="7_415d5"]
 [ext_resource type="PackedScene" uid="uid://ccpykfbkyrl5t" path="res://components/hotbar/hotbar.tscn" id="8_i6s0m"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f4gyg"]
@@ -118,13 +117,8 @@ size_flags_vertical = 4
 theme_override_styles/normal = ExtResource("6_swc3y")
 text = "getBack()"
 
-[node name="addMoney" parent="container/container/container_bottom" unique_id=1277187122 instance=ExtResource("7_415d5")]
-layout_mode = 2
-size_flags_vertical = 4
-text = "addMoney()
-"
-
 [node name="toShop" type="Button" parent="container/container/container_bottom" unique_id=916698627]
+metadata/no_click_sound = true
 custom_minimum_size = Vector2(72, 72)
 custom_maximum_size = Vector2(-1, 72)
 layout_mode = 2
@@ -146,6 +140,7 @@ sheet = ExtResource("10_sleepsheet")
 frame_size = Vector2i(62, 64)
 
 [node name="DayPanel" type="PanelContainer" parent="." unique_id=1920001010]
+custom_minimum_size = Vector2(250, 0)
 mouse_filter = 2
 layout_mode = 1
 anchors_preset = 5
@@ -158,20 +153,37 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_daypanel")
 
 [node name="DayBox" type="VBoxContainer" parent="DayPanel" unique_id=1920001011]
 layout_mode = 2
-theme_override_constants/separation = 2
+theme_override_constants/separation = 4
 
 [node name="day_count" type="Label" parent="DayPanel/DayBox" unique_id=24905687]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "day null"
+theme_override_colors/font_color = Color(0.96, 0.71, 0.27, 1)
+theme_override_font_sizes/font_size = 26
+text = "Hari 1 / 7"
 horizontal_alignment = 1
 
-[node name="expense_count" type="Label" parent="DayPanel/DayBox" unique_id=1470225881]
+[node name="Rule" type="HSeparator" parent="DayPanel/DayBox" unique_id=1920001012]
+modulate = Color(1, 1, 1, 0.45)
+layout_mode = 2
+
+[node name="ExpenseRow" type="HBoxContainer" parent="DayPanel/DayBox" unique_id=1920001013]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="ExpenseCaption" type="Label" parent="DayPanel/DayBox/ExpenseRow" unique_id=1920001014]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.74, 0.8, 1)
+theme_override_font_sizes/font_size = 18
+text = "Pengeluaran wajib"
+
+[node name="expense_count" type="Label" parent="DayPanel/DayBox/ExpenseRow" unique_id=1470225881]
 unique_name_in_owner = true
 layout_mode = 2
-text = "expenses today: 0"
-horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.96, 0.52, 0.46, 1)
+theme_override_font_sizes/font_size = 22
+text = "0"
 
 [node name="toGuide" type="Button" parent="." unique_id=1920001001]
 custom_minimum_size = Vector2(68, 80)
@@ -195,7 +207,4 @@ script = ExtResource("12_guidebook")
 [connection signal="pressed" from="container/container/container_bottom/toForest" to="." method="_on_to_forest_pressed"]
 [connection signal="pressed" from="container/container/container_bottom/toShop" to="." method="_on_to_shop_pressed"]
 [connection signal="pressed" from="container/container/container_bottom/toSleep" to="." method="_on_to_sleep_pressed"]
-[connection signal="pressed" from="container/container/container_bottom/addMoney" to="." method="_on_add_money_pressed"]
 [connection signal="pressed" from="toGuide" to="." method="_on_to_guide_pressed"]
-
-[editable path="container/container/container_bottom/addMoney"]

@@ -38,7 +38,7 @@ const SFX_VOLUME_DB: Dictionary = {
 	"shop_open": -4.0,
 	"shop_close": -4.0,
 	"buy": -3.0,
-	"tree_fall": -8.0,
+	"tree_fall": -7.0,
 	"tree_burn": 0.0, # lebih keras dari efek lain
 	"sleep": 0.0,
 	"jump": -4.0,

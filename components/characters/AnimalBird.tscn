@@ -77,6 +77,8 @@ script = ExtResource("1_npc")
 balloon_scene = ExtResource("4_balloon")
 dialogue_path = "res://scenes/dialogues/AnimalBird.dialogue"
 accepted_cue = ""
+vanish_after_dialogue = true
+vanish_flag = "met_bird"
 bob_height = 6.0
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="."]

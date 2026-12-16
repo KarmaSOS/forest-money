@@ -322,4 +322,3 @@ layer = 10
 visible = false
 
 [editable path="HUD/Control"]
-[editable path="HUD/Control/container/container/container_bottom/addMoney"]

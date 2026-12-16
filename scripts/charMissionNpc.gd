@@ -21,6 +21,9 @@ extends Node2D
 ## Kalau diisi: NPC langsung menghilang setelah dialog selesai jika flag ini aktif
 ## (diaktifkan dari file dialog lewat: do GameManager.set_flag("nama_flag"))
 @export var vanish_if_flag: String = ""
+## true = NPC langsung menghilang setelah dialog selesai (hewan pemberi petunjuk). Flag "vanish_flag" dicatat
+## supaya NPC tidak muncul lagi kalau scene dimuat ulang di hari yang sama.
+@export var vanish_after_dialogue: bool = false
 
 signal vanished
 
@@ -97,6 +100,11 @@ func _on_dialogue_closed() -> void:
 
 
 func _check_vanish() -> void:
+	if vanish_after_dialogue:
+		if vanish_flag != "":
+			GameManager.set_flag(vanish_flag)
+		_fade_away()
+		return
 	if vanish_if_flag != "" and GameManager.has_flag(vanish_if_flag):
 		_fade_away()
 		return

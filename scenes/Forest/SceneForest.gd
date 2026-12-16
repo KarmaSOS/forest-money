@@ -112,9 +112,9 @@ func _spawn_npcs() -> void:
 	# melewati batas (menanam benih ikut dihitung) dan player belum menerima tawaran Mysterious Figure.
 	# Tidak ketemu burung di hari 3 tidak menutup kesempatan bertemu monyet di hari 5.
 	if ForestManager.is_forest_healthy() and not GameManager.has_flag("mission_accepted"):
-		if day == GameBalance.BIRD_DAY:
+		if day == GameBalance.BIRD_DAY and not GameManager.has_flag("met_bird"):
 			_add_npc(BIRD_SCENE.instantiate(), ANIMAL_X)
-		elif day == GameBalance.MONKEY_DAY:
+		elif day == GameBalance.MONKEY_DAY and not GameManager.has_flag("met_monkey"):
 			_add_npc(MONKEY_SCENE.instantiate(), ANIMAL_X)
 
 func _add_npc(npc: Node2D, x: float) -> void:

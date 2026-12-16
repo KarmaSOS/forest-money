@@ -33,11 +33,26 @@ func _on_to_shop_pressed() -> void:
 		GameManager.goto_scene("res://scenes/SceneCity.tscn")
 
 
-var _going_to_sleep: bool = false
+const ConfirmDialog = preload("res://scripts/ConfirmDialog.gd")
 
+var _going_to_sleep: bool = false
+var _confirming: bool = false
+
+# Tombol tidur menampilkan pop up "Mau tidur?" dulu supaya tidak terpencet tidak sengaja
 func _on_to_sleep_pressed() -> void:
-	if _going_to_sleep:
+	if _going_to_sleep or _confirming:
 		return
+	_confirming = true
+	var dialog := ConfirmDialog.new()
+	add_child(dialog)
+	dialog.setup("Mau tidur?", "Ya", "Tidak")
+	var wants_sleep: bool = await dialog.answered
+	_confirming = false
+	if wants_sleep:
+		_start_sleep()
+
+
+func _start_sleep() -> void:
 	_going_to_sleep = true
 	AudioManager.play_sfx("sleep")
 	for player in get_tree().get_nodes_in_group("player"):
@@ -62,9 +77,6 @@ func _on_to_forest_pressed() -> void:
 	GameManager.goto_scene("uid://dmk1n261ko8mp")
 
 
-func _on_add_money_pressed() -> void:
-	GameManager.money += 10
-	
 func _on_day_update(day: int) -> void:
-	day_count.text = "day: " + str(day) + " / " + str(GameBalance.FINAL_DAY)
-	expense_count.text = "expenses today: " + str(DayCycle.get_mandatory_expense(day))
+	day_count.text = "Hari %d / %d" % [day, GameBalance.FINAL_DAY]
+	expense_count.text = str(DayCycle.get_mandatory_expense(day))

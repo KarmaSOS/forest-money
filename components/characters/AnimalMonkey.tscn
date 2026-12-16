@@ -13,6 +13,8 @@ script = ExtResource("1_npc")
 balloon_scene = ExtResource("4_balloon")
 dialogue_path = "res://scenes/dialogues/AnimalMonkey.dialogue"
 accepted_cue = ""
+vanish_after_dialogue = true
+vanish_flag = "met_monkey"
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(0, -27)
