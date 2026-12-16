@@ -24,6 +24,9 @@ const AUTO_SELL_ITEMS: Array[String] = ["log"]
 
 var previous_scene_path: String = ""
 
+## true setelah layar ringkasan: scene berikutnya (hutan) muncul dari layar hitam
+var wake_fade_pending: bool = false
+
 var held_item: ItemData= null:
 	set(value):
 		held_item = value

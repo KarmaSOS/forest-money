@@ -27,6 +27,9 @@ func _ready() -> void:
 	_spawn_npcs()
 	ForestManager.tree_planted.connect(_on_tree_planted)
 	GameManager.notify.connect(_show_notification)
+	if GameManager.wake_fade_pending:
+		GameManager.wake_fade_pending = false
+		_fade_in_from_black()
 
 func spawn_trees() -> void:
 	for data in ForestManager.active_trees:
@@ -74,6 +77,20 @@ func _add_wall(center_x: float) -> void:
 	shape.shape = rectangle
 	wall.add_child(shape)
 	add_child(wall)
+
+# Bangun tidur: layar hitam perlahan terang
+func _fade_in_from_black() -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 150
+	add_child(layer)
+	var black := ColorRect.new()
+	black.color = Color.BLACK
+	black.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(black)
+	black.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var tween := create_tween()
+	tween.tween_property(black, "color:a", 0.0, 1.3)
+	tween.tween_callback(layer.queue_free)
 
 # NPC yang muncul tergantung hari
 func _spawn_npcs() -> void:

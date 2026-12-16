@@ -39,8 +39,8 @@ const RANDOM_CHANCE: Array[float] = [0.10, 0.15, 0.20, 0.30, 0.40, 0.50, 0.60]
 
 # --- jenis pengeluaran acak: weight = bobot pemilihan (persen), cost = gold ---
 const RANDOM_EVENTS: Array[Dictionary] = [
-	{"id": "medical", "name": "Medical Treatment", "cost": 20, "weight": 15},
-	{"id": "repair", "name": "Equipment Repair", "cost": 15, "weight": 25},
-	{"id": "bill", "name": "Unexpected Bill", "cost": 10, "weight": 30},
-	{"id": "food", "name": "Food Price Increase", "cost": 10, "weight": 30},
+	{"id": "medical", "name": "Biaya pengobatan", "cost": 20, "weight": 15},
+	{"id": "repair", "name": "Perbaikan peralatan", "cost": 15, "weight": 25},
+	{"id": "bill", "name": "Tagihan tak terduga", "cost": 10, "weight": 30},
+	{"id": "food", "name": "Kenaikan harga makanan", "cost": 10, "weight": 30},
 ]

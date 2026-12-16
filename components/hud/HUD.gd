@@ -33,8 +33,28 @@ func _on_to_shop_pressed() -> void:
 		GameManager.goto_scene("res://scenes/SceneCity.tscn")
 
 
+var _going_to_sleep: bool = false
+
 func _on_to_sleep_pressed() -> void:
+	if _going_to_sleep:
+		return
+	_going_to_sleep = true
 	AudioManager.play_sfx("sleep")
+	for player in get_tree().get_nodes_in_group("player"):
+		if player.has_method("set_input_locked"):
+			player.set_input_locked(true)
+	
+	# layar perlahan menghitam, lalu pindah ke ringkasan (yang sudah hitam)
+	var layer := CanvasLayer.new()
+	layer.layer = 150
+	add_child(layer)
+	var black := ColorRect.new()
+	black.color = Color(0, 0, 0, 0)
+	layer.add_child(black)
+	black.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var tween := create_tween()
+	tween.tween_property(black, "color:a", 1.0, 1.1)
+	await tween.finished
 	GameManager.goto_scene("res://scenes/SceneSummary.tscn")
 
 

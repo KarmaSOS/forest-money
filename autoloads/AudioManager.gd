@@ -38,8 +38,11 @@ const SFX_VOLUME_DB: Dictionary = {
 	"shop_open": -4.0,
 	"shop_close": -4.0,
 	"buy": -3.0,
-	"tree_fall": -10.0,
+	"tree_fall": -8.0,
 	"tree_burn": 0.0, # lebih keras dari efek lain
+	"sleep": 0.0,
+	"jump": -4.0,
+	"ui_click": -6.0,
 }
 
 ## Musik otomatis per scene: [awalan path scene, nama file musik]. Yang pertama cocok dipakai.

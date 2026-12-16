@@ -8,5 +8,6 @@ Burung: Sebagai imbalan, aku kasih ini ya!
 # Burung Kutilang memberikan Biji Emas (hanya satu kali, walau player bicara lagi)
 do GameManager.give_reward_once("golden_seed")
 Burung: Ah! Aku sudah dipanggil teman-temanku! Sampai jumpa lagi, manusia!!!
+do GameManager.set_flag("AnimalBird_done")
 
 => END

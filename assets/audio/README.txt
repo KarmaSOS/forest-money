@@ -33,16 +33,19 @@ sfx/
   coin              gold masuk (jual kayu di akhir hari, Goddess membeli)
   shop_open         shop dibuka
   shop_close        shop ditutup
+  jump_1..2         loncat
+  sleep_1..2        dengkuran saat menekan tombol tidur (layar menghitam)
+  ui_click          semua tombol
+  siren             DISIMPAN untuk salah satu ending nanti (belum dipakai di mana pun)
 
   BELUM ADA
-  jump              loncat
   plant             menanam benih
   buy_fail          pembelian gagal
+  summary_line      tiap baris ringkasan malam muncul
+  summary_total     baris total ringkasan malam muncul
   pickup            menerima hadiah (Biji Emas / Pisang Emas)
   notify            notifikasi kiri atas
-  sleep             menekan tombol tidur
   dialogue_blip     bunyi ketikan dialog untuk karakter tanpa suara sendiri (Goddess, Mysterious Figure)
-  ui_click          semua tombol
   ui_open           membuka panduan / pop up item
   ui_select         memilih slot hotbar
 
