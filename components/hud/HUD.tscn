@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" path="res://assets/images/icons/sleep_sheet.png" id="10_sleepsheet"]
 [ext_resource type="Script" path="res://scripts/HoverAnimButton.gd" id="11_hoveranim"]
 [ext_resource type="Script" path="res://scripts/GuideBook.gd" id="12_guidebook"]
+[ext_resource type="Texture2D" path="res://assets/images/icons/guide_icon.png" id="13_guideicon"]
 [ext_resource type="StyleBox" uid="uid://2ontj730nq21" path="res://assets/theme/Normal.tres" id="6_swc3y"]
 [ext_resource type="PackedScene" uid="uid://dg8aiu1cghn8l" path="res://components/buttons/buttonAction.tscn" id="7_415d5"]
 [ext_resource type="PackedScene" uid="uid://ccpykfbkyrl5t" path="res://components/hotbar/hotbar.tscn" id="8_i6s0m"]
@@ -173,18 +174,20 @@ text = "expenses today: 0"
 horizontal_alignment = 1
 
 [node name="toGuide" type="Button" parent="." unique_id=1920001001]
-custom_minimum_size = Vector2(88, 40)
+custom_minimum_size = Vector2(68, 80)
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
-offset_top = -20.0
-offset_right = 88.0
-offset_bottom = 20.0
+offset_top = -40.0
+offset_right = 68.0
+offset_bottom = 40.0
 grow_vertical = 2
 focus_mode = 0
-theme_override_styles/normal = ExtResource("6_swc3y")
-text = "guide()"
+theme_override_styles/normal = SubResource("StyleBoxFlat_f4gyg")
+tooltip_text = "guide"
+icon = ExtResource("13_guideicon")
+icon_alignment = 1
 
 [node name="GuideBook" type="CanvasLayer" parent="." unique_id=1920001002]
 script = ExtResource("12_guidebook")
