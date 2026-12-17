@@ -3,10 +3,10 @@ const GameBalance = preload("res://data/gameBalance.gd")
 ## Siklus 7 hari: statistik harian, pengeluaran, settlement malam, dan ending.
 
 const ENDING_SCENES: Dictionary = {
-	"TEBANG_TUA_TANAM_LAGI": "res://scenes/endings/FirstEnding.tscn",
-	"BAKAR_HUTAN": "res://scenes/endings/SecondEnding.tscn",
-	"TEBANG_LIAR": "res://scenes/endings/ThirdEnding.tscn",
-	"GAGAL_SURVIVE": "res://scenes/endings/FourthEnding.tscn",
+	"TEBANG_TUA_TANAM_LAGI": "res://scenes/SceneEnding.tscn",
+	"BAKAR_HUTAN": "res://scenes/SceneEnding.tscn",
+	"TEBANG_LIAR": "res://scenes/SceneEnding.tscn",
+	"GAGAL_SURVIVE": "res://scenes/SceneEnding.tscn",
 }
 
 var records: Array[Dictionary] = []   # statistik hari-hari yang sudah selesai
