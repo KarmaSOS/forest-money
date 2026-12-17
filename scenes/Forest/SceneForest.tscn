@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://dmk1n261ko8mp"]
 
 [ext_resource type="Script" uid="uid://ba04dae8aqyt2" path="res://scenes/Forest/SceneForest.gd" id="1_rhy14"]
-[ext_resource type="Texture2D" uid="uid://b323fnwhx2jks" path="res://assets/images/backgrounds/pexels-clickerhappy-1005334.jpg" id="2_05okt"]
+[ext_resource type="Texture2D" path="res://assets/images/backgrounds/Background_normal.png" id="2_05okt"]
 [ext_resource type="Texture2D" uid="uid://dnuewpxcmup6e" path="res://assets/images/items/image_8932c3cf (1).jpg" id="3_b60tc"]
 [ext_resource type="PackedScene" uid="uid://b4fr2vji4r8xt" path="res://components/hud/HUD.tscn" id="4_ao6we"]
 [ext_resource type="PackedScene" uid="uid://bnliqmofyqxtk" path="res://components/kill_zone.tscn" id="5_8aq3c"]
@@ -272,11 +272,10 @@ script = ExtResource("1_rhy14")
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=1107102830]
 scroll_scale = Vector2(0.1, 0.1)
-repeat_size = Vector2(3000, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=459317119]
-position = Vector2(-545, -760)
-scale = Vector2(0.6, 0.6)
+position = Vector2(-760, -450)
+scale = Vector2(1.5, 1.5)
 texture = ExtResource("2_05okt")
 centered = false
 

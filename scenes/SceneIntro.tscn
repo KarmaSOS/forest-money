@@ -4,9 +4,9 @@
 [ext_resource type="Resource" uid="uid://bucr7fg1bdyhu" path="res://scenes/dialogues/Intro.dialogue" id="2_ckxnd"]
 [ext_resource type="PackedScene" uid="uid://ckvgyvclnwggo" path="res://addons/dialogue_manager/nodes/dialogue_label/dialogue_label.tscn" id="2_unj3c"]
 [ext_resource type="Script" uid="uid://bb52rsfwhkxbn" path="res://addons/dialogue_manager/nodes/responses_menu/dialogue_responses_menu.gd" id="3_0hj5x"]
-[ext_resource type="Texture2D" path="res://assets/images/ui/poster.png" id="poster_tex"]
-[ext_resource type="Script" path="res://scripts/CoverSprite.gd" id="cover_script"]
 [ext_resource type="Texture2D" uid="uid://b76c12mackh6n" path="res://assets/images/backgrounds/kamar_background.jpg" id="3_gqgeb"]
+[ext_resource type="Script" uid="uid://efoascsf7qiw" path="res://scripts/CoverSprite.gd" id="cover_script"]
+[ext_resource type="Texture2D" uid="uid://cby563xt6r5n" path="res://assets/images/ui/poster.png" id="poster_tex"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_spyqn"]
 content_margin_left = 20.0
@@ -122,10 +122,10 @@ dialogue_resource = ExtResource("2_ckxnd")
 auto_start = true
 
 [node name="KamarBackground" type="Sprite2D" parent="." unique_id=772386735]
-script = ExtResource("cover_script")
 position = Vector2(578.5, 326)
 scale = Vector2(1.6008403, 1.5116279)
 texture = ExtResource("3_gqgeb")
+script = ExtResource("cover_script")
 
 [node name="ColorRect" type="ColorRect" parent="KamarBackground" unique_id=2112568594]
 offset_left = -358.87402
@@ -137,7 +137,6 @@ color = Color(0, 0, 0, 0.5176471)
 [node name="Poster" type="TextureRect" parent="." unique_id=1730000001]
 unique_name_in_owner = true
 visible = false
-layout_mode = 3
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5

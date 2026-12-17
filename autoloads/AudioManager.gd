@@ -12,6 +12,14 @@ const EXTENSIONS: Array[String] = ["ogg", "mp3", "wav"]
 const SETTINGS_PATH: String = "user://settings.cfg"
 const SFX_VOICES: int = 8
 
+## Playback type per kategori (dipakai di web export). Sample = diputar oleh browser, tidak
+## membebani thread game, jadi tidak crackling. Stream = dicampur oleh Godot (lebih fleksibel,
+## tapi di web tanpa Thread Support bisa crackling).
+## Kalau salah satu kategori jadi diam di web, ubah jadi false untuk kategori itu.
+const MUSIC_AS_SAMPLE: bool = false
+const SFX_AS_SAMPLE: bool = true
+const VOICE_AS_SAMPLE: bool = true
+
 ## Volume bus (dB). Turunkan angkanya kalau masih terlalu keras, naikkan kalau terlalu pelan.
 const MUSIC_BUS_DB: float = -6.0
 const SFX_BUS_DB: float = -3.0
@@ -89,22 +97,28 @@ func _ready() -> void:
 	
 	_music_player = AudioStreamPlayer.new()
 	_music_player.bus = "Music"
+	_set_playback_type(_music_player, MUSIC_AS_SAMPLE)
 	_music_player.finished.connect(_on_music_finished)
 	add_child(_music_player)
 	for i in range(SFX_VOICES):
 		var voice := AudioStreamPlayer.new()
 		voice.bus = "SFX"
+		_set_playback_type(voice, SFX_AS_SAMPLE)
 		add_child(voice)
 		_sfx_players.append(voice)
 	
 	_voice_player = AudioStreamPlayer.new()
 	_voice_player.bus = "SFX"
+	_set_playback_type(_voice_player, VOICE_AS_SAMPLE)
 	add_child(_voice_player)
 	_build_toggle_button()
 	_apply_music_enabled()
 	
 	# semua tombol di game otomatis berbunyi "ui_click" saat ditekan
 	get_tree().node_added.connect(_on_node_added)
+	
+	# muat semua audio di awal, supaya tidak ada hitch (dan crackling) saat pertama kali diputar
+	_preload_all()
 
 
 func _process(delta: float) -> void:
@@ -194,11 +208,7 @@ func play_sfx(sfx_name: String, pitch_jitter: float = 0.0, volume_db: float = 0.
 	_last_variant[sfx_name] = pick
 	var stream: AudioStream = variants[pick]
 	volume_db += float(SFX_VOLUME_DB.get(sfx_name, 0.0))
-	var voice: AudioStreamPlayer = _sfx_players[0]
-	for candidate in _sfx_players:
-		if not candidate.playing:
-			voice = candidate
-			break
+	var voice: AudioStreamPlayer = _free_sfx_player()
 	voice.stream = stream
 	voice.volume_db = volume_db
 	voice.pitch_scale = 1.0 + randf_range(-pitch_jitter, pitch_jitter)
@@ -219,8 +229,13 @@ func play_loop_2d(owner_node: Node2D, sfx_name: String, volume_db: float = 0.0, 
 	loop_player.bus = "SFX"
 	loop_player.max_distance = max_distance
 	loop_player.volume_db = volume_db + float(SFX_VOLUME_DB.get(sfx_name, 0.0))
+	_set_playback_type(loop_player, SFX_AS_SAMPLE)
 	owner_node.add_child(loop_player)
-	loop_player.play(randf() * maxf(stream.get_length() - 5.0, 0.0)) # mulai dari titik acak
+	if OS.has_feature("web") and SFX_AS_SAMPLE:
+		# di web, memulai sample dari titik acak (seek) tidak andal, jadi mulai dari awal
+		loop_player.play()
+	else:
+		loop_player.play(randf() * maxf(stream.get_length() - 5.0, 0.0)) # mulai dari titik acak
 	return loop_player
 
 
@@ -309,6 +324,26 @@ func _on_any_button_pressed() -> void:
 
 
 # ---------------------------------------------------------------- internal
+
+## Pilih playback type sebelum play() pertama. Hanya berpengaruh di web export;
+## di platform lain Godot tetap memakai Stream seperti biasa.
+func _set_playback_type(player: Node, as_sample: bool) -> void:
+	if not OS.has_feature("web"):
+		return # di desktop / editor biarkan Godot memakai Stream biasa
+	var type: int = AudioServer.PLAYBACK_TYPE_SAMPLE if as_sample else AudioServer.PLAYBACK_TYPE_STREAM
+	player.set("playback_type", type)
+
+
+## Muat semua audio yang terdaftar ke cache di awal game.
+func _preload_all() -> void:
+	for sfx_name in SFX_VOLUME_DB.keys():
+		_get_variants(SFX_DIR, str(sfx_name))
+	_get_variants(SFX_DIR, "dialogue_blip")
+	for voice in VOICES.values():
+		_get_variants(VOICE_DIR, str(voice["id"]))
+	for entry in SCENE_MUSIC:
+		_get_variants(MUSIC_DIR, str(entry[1]))
+
 
 func _load_icon(icon_name: String) -> Texture2D:
 	var path: String = "res://assets/images/icons/%s.png" % icon_name
