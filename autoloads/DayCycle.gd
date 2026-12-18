@@ -21,9 +21,40 @@ func _ready() -> void:
 		_begin_day()
 
 
+# ---------------------------------------------------------------- kembali ke halaman awal
+# Dijalankan dari autoload (tidak ikut hilang saat scene berganti), jadi tetap bekerja
+# walaupun ada kode lain yang memindahkan scene tepat setelah dialog ending selesai.
+
+const START_SCENE: String = "res://scenes/SceneStart.tscn"
+const ENDING_SCENE: String = "res://scenes/SceneEnding.tscn"
+
+var exit_to_start_pending: bool = false
+
+
+func request_exit_to_start() -> void:
+	exit_to_start_pending = true
+
+
+func _process(_delta: float) -> void:
+	if not exit_to_start_pending:
+		return
+	var scene: Node = get_tree().current_scene
+	if scene == null:
+		return   # scene sedang berpindah
+	var path: String = scene.scene_file_path
+	if path == START_SCENE:
+		# sudah di halaman awal: reset seluruh game (hari 1, gold 0, hutan, flag) lalu selesai
+		exit_to_start_pending = false
+		GameManager.reset_game()
+	elif path != ENDING_SCENE:
+		# scene lain (mis. hutan) muncul setelah ending: paksa kembali ke halaman awal
+		GameManager.goto_scene(START_SCENE)
+
+
 # ---------------------------------------------------------------- hari baru
 
 func _begin_day() -> void:
+	ending = ""   # hari baru = ending lama tidak berlaku lagi
 	var day: int = GameManager.day
 	today = {
 		"day": day,
@@ -162,8 +193,6 @@ func evaluate_final_ending() -> String:
 
 
 func finish_game(ending_id: String) -> void:
-	if ending != "":
-		return
 	var path: String = ENDING_SCENES.get(ending_id, "")
 	if path.is_empty():
 		push_warning("DayCycle: ending tidak dikenal: " + ending_id)

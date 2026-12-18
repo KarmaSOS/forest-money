@@ -1,48 +1,37 @@
 ~ first_ending
-Forest Spirit: Seven dawns have passed, and the ancient canopy still breathes.
-Forest Spirit: You took only what the earth could spare, and planted new life in the soil you disturbed.
-- I only did what was necessary to survive.
-	Forest Spirit: Survival does not require destruction. You proved that restraint is its own kind of strength.
-	Forest Spirit: Look around you—the roots remember your mercy.
-- I wanted to protect this place, no matter the cost.
-	Forest Spirit: And the forest has heard your vow. Every sapling you buried will grow into a shield against the storm.
-	Forest Spirit: You are no longer a stranger here, Woodcutter. You are its keeper.
-Forest Spirit: Rest now. The woods will bloom long after our names are forgotten.
+Player: Dengan bantuan yang misterius, sebuah peristiwa yang aku pun tidak mengerti.
+Player: Sebuah harta yang diberikan atas balasan kebaikan yang telah kulakukan.
+Player: Untuk sebenarnya, aku tidak melakukan hal itu semata-mata karena ingin dibalas, melainkan hanya sebuah keyakinan pribadiku.
+Player: Namun, senyum terpasang di wajahku untuk sesaat, setelah sekian lama, aku merasa damai.
+Player: Damai atas keputusanku, walau aku hanyalah manusia biasa, aku membuat keputusan yang membawakan kebaikan.
+Player: Aku harap, semua orang pun dapat melakukan hal serupa.
 => END
 
 ~ second_ending
-Forest Spirit: Look at the sky... choked with ash where emerald leaves once danced.
-Forest Spirit: You did not merely cut the trees—you set the very heart of this sanctuary ablaze.
-- I had no choice! The forest was suffocating me!
-	Forest Spirit: A convenient lie for one holding the match.
-	Forest Spirit: The flames did not save you—they only turned your refuge into a grave.
-- Let it burn. Nothing here was worth saving anyway.
-	Forest Spirit: Cold words spoken over warm embers.
-	Forest Spirit: When the last spark dies, only silence and ruin will remain to keep you company.
-- ...What have I done?
-	Forest Spirit: Regret cannot water dead soil, nor can tears extinguish cinders.
-	Forest Spirit: Walk among the ashes you made. This wasteland is yours alone.
+Player: Tanah gersang dengan abu yang kini terbang menyebar.
+Player: Api panas yang terus menerus berjalan. Di setiap langkahnya membuat hangus pohon yang berdiri kokoh.
+Player: Api yang terus menelan, kini membawa karma bagi para manusia. 
+Player: Asap yang mengepul membuat pandangan seakan buta dan napas sesak di dada.
+Player: Sesaknya hingga membawa banyak orang terjatuh dan perlu dirawat.
+Player: Ini adalah tindakanmu.
+Player: Atas kerakusanmu, atas NAFSU mu.
+Player: Kamu mendapati dirimu tertangkap oleh polisi, dan diberikan hukuman yang membuatmu takkan lagi melihat dunia luar.
+Player: Namun, hukuman yang terbesar ialah dosa yang terus menumpuk di beban pundakmu.
 => END
 
 ~ third_ending
-Forest Spirit: Listen closely... do you hear it?
-Forest Spirit: Nothing. Not a rustle of wind, not a single song from the branches. Only hollow stumps remain.
-- Gold was the only thing keeping me alive out here.
-	Forest Spirit: And what will your gold buy you now, when the earth itself has turned to dust?
-	Forest Spirit: You traded a living world for cold coins.
-- I lost control... I didn't realize how many had fallen.
-	Forest Spirit: Every swing of your axe was a choice. You simply refused to count the cost until nothing was left.
-	Forest Spirit: A barren horizon is your reward.
-Forest Spirit: Leave this dead land. There is nothing left for you to take.
+Player: Aku mendapati diriku berhadapan dengan tanah yang kosong setelah banyaknya pohon telah ditebang
+Player: Pohon, yang ditebang tanpa sedikitpun pemikiran di kepala. 
+Player: Kini lihatlah itu, tangan yang berlumur keringat, bercampur harta yang sudah banyak di tabungan.
+Player: Tapi rasa rakus 'kan membawa balasan yang setimpal.
+Player: Polisi datang ke kediamanku, dan di situlah harta yang kukumpulkan berujung sia-sia
+Player: Penjara adalah rumah baruku.
 => END
 
 ~ fourth_ending
-Voice in the Dark: The night grows bitter, and your pockets are empty.
-Voice in the Dark: You fought the woods, yet the debts of survival proved heavier than your axe.
-- Give me one more day—I can still make enough!
-	Voice in the Dark: Dawn does not wait for those who cannot pay the price of today.
-	Voice in the Dark: Hunger and cold claim what the forest spared.
-- Maybe it's better this way... I'm tired.
-	Voice in the Dark: Then lay down your axe and close your eyes.
-	Voice in the Dark: In the end, the earth reclaims us all—rich or poor alike.
+Player: Malam bercampur lelah, kini tiba di akhir.
+Player: Sayang sekali, utang tak dapat dipenuhi.
+Player: Pada akhirnya, aku hanya mendapati diriku tertidur di jalanan bercampur melankoli.
+Player: Kelaparan di sini, hanya sunyi tak berarti membuatku tersadar.
+Player: Namun entah bagaimana nasib yang 'kan menanti di masa depan.
 => END

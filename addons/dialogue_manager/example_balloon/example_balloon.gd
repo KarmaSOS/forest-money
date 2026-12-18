@@ -51,11 +51,16 @@ var dialogue_line: DialogueLine:
 			dialogue_line = value
 			apply_dialogue_line()
 		else:
-			# The dialogue has finished so close the balloon
-			if close_on_finish:
-				queue_free()
+			# The dialogue has finished so close the balloon.
+			# Pindah ke SceneForest HANYA untuk SceneIntro; semua dialog lain
+			# (NPC, ending, dll) cukup menutup balloon.
+			var tree := Engine.get_main_loop() as SceneTree
+			var in_intro: bool = tree != null and tree.current_scene != null \
+					and tree.current_scene.scene_file_path.ends_with("SceneIntro.tscn")
+			if in_intro and not close_on_finish:
+				tree.change_scene_to_file("res://scenes/Forest/SceneForest.tscn")
 			else:
-				get_tree().change_scene_to_file("res://scenes/Forest/SceneForest.tscn")
+				queue_free()
 			
 ## A cooldown timer for delaying the balloon hide when encountering a mutation.
 var mutation_cooldown: Timer = Timer.new()
